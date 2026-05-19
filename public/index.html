@@ -363,6 +363,83 @@ canvas { width: 100% !important; }
 /* ── SCROLLBAR ── */
 .page::-webkit-scrollbar { width: 3px; }
 .page::-webkit-scrollbar-thumb { background: var(--bg4); }
+
+/* ── HAMBURGER ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  background: none;
+  border: none;
+  margin-right: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text2);
+  border-radius: 2px;
+  transition: all .3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mob-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 98;
+  backdrop-filter: blur(4px);
+}
+.mob-overlay.show { display: block; }
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .sidebar {
+    position: fixed;
+    left: -80px;
+    top: 0;
+    height: 100vh;
+    z-index: 99;
+    transition: left .3s cubic-bezier(.4,0,.2,1);
+  }
+  .sidebar.mob-open {
+    left: 0;
+    box-shadow: 4px 0 24px rgba(0,0,0,.5);
+  }
+  .topbar { padding: 0 14px; gap: 8px; }
+  .topbar-title { font-size: 14px; }
+  .topbar-sub { display: none; }
+  .time-chip { display: none; }
+  .pill { padding: 5px 10px; font-size: 11px; }
+  #autoTxt { display: none; }
+  .page { padding: 14px; }
+  .kpi-row { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .kpi { padding: 16px; }
+  .kpi-val { font-size: 32px; letter-spacing: -1px; }
+  .zones-row { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .zone-card { padding: 14px; }
+  .zone-metric-val { font-size: 22px; }
+  .bottom-row { grid-template-columns: 1fr; gap: 12px; }
+  .stats-grid { grid-template-columns: 1fr; gap: 12px; }
+  .chart-area { height: 130px; }
+  .gh-blocks { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gh-outer { padding: 14px; }
+  .settings-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@media (max-width: 420px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .zones-row { grid-template-columns: 1fr; }
+  .kpi-val { font-size: 28px; }
+  .zone-metric-val { font-size: 20px; }
+}
+
 </style>
 </head>
 <body>
@@ -411,8 +488,14 @@ canvas { width: 100% !important; }
 <!-- MAIN -->
 <div class="main">
 
+  <!-- MOB OVERLAY -->
+  <div class="mob-overlay" id="mobOverlay" onclick="closeSidebar()"></div>
+
   <!-- TOPBAR -->
   <div class="topbar">
+    <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
     <div class="topbar-title" id="pageTitle">
       Asosiy ko'rinish <span class="topbar-sub" id="pageSub">Barcha zonalar</span>
     </div>
@@ -787,6 +870,24 @@ const hist = {temp:[],s1:[],s2:[],w1:[],w2:[]};
 const MAX = 20;
 let alertCount = 0;
 
+// ─── MOBILE SIDEBAR ─────────────────────────────────────────────────────────
+function toggleSidebar() {
+  const sb = document.querySelector('.sidebar');
+  const hb = document.getElementById('hamburger');
+  const ov = document.getElementById('mobOverlay');
+  sb.classList.toggle('mob-open');
+  hb.classList.toggle('open');
+  ov.classList.toggle('show');
+}
+function closeSidebar() {
+  const sb = document.querySelector('.sidebar');
+  const hb = document.getElementById('hamburger');
+  const ov = document.getElementById('mobOverlay');
+  sb.classList.remove('mob-open');
+  hb.classList.remove('open');
+  ov.classList.remove('show');
+}
+
 // ─── CLOCK ───────────────────────────────────────────────────────────────────
 function tick(){
   const n=new Date();
@@ -797,6 +898,7 @@ document.getElementById('startTime').textContent=new Date().toLocaleTimeString('
 
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
 function goPage(id, btn){
+  if(window.innerWidth <= 768) closeSidebar();
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('active'));
@@ -809,17 +911,57 @@ function goPage(id, btn){
 }
 
 // ─── WEBSOCKET ───────────────────────────────────────────────────────────────
+let espTimer = null;
+
+function setEspOnline(){
+  document.getElementById('connDot').className='conn-dot on';
+  document.getElementById('statusPill').innerHTML='<span style="color:var(--green)">● ESP32 ulandi</span>';
+  document.getElementById('espWarn').style.display='none';
+  clearTimeout(espTimer);
+  espTimer = setTimeout(()=>{
+    document.getElementById('connDot').className='conn-dot warn';
+    document.getElementById('statusPill').innerHTML='<span style="color:var(--amber)">● ESP32 signal yo\'q</span>';
+  }, 6000);
+}
+
 function connect(){
   ws=new WebSocket(WS_URL);
-  ws.onopen=()=>{ws.send(JSON.stringify({role:'dashboard'}));addAlert('Serverga ulandi','a','info');};
+  ws.onopen=()=>{ ws.send(JSON.stringify({role:'dashboard'})); };
   ws.onmessage=(e)=>{
     const d=JSON.parse(e.data);
-    if(d.type==='rejected'){document.getElementById('rejMsg').textContent=d.reason;document.getElementById('rejOverlay').classList.add('show');return;}
-    if(d.type==='accepted'){document.getElementById('connDot').className='conn-dot warn';document.getElementById('statusPill').innerHTML='<span style="color:var(--amber)">● Server ulandi</span>';return;}
-    if(d.type==='esp_disconnected'){document.getElementById('connDot').className='conn-dot';document.getElementById('espWarn').style.display='block';document.getElementById('statusPill').innerHTML='<span style="color:var(--red)">● ESP32 uzildi</span>';addAlert('ESP32 uzildi!','⚠️','err');return;}
-    if(d.type==='sensor'){document.getElementById('connDot').className='conn-dot on';document.getElementById('espWarn').style.display='none';document.getElementById('statusPill').innerHTML='<span style="color:var(--green)">● Ulandi</span>';updateUI(d);updateAI(d);if(autoMode)runAuto(d);}
+    if(d.type==='rejected'){
+      document.getElementById('rejMsg').textContent=d.reason;
+      document.getElementById('rejOverlay').classList.add('show');
+      return;
+    }
+    if(d.type==='accepted'){
+      document.getElementById('connDot').className='conn-dot warn';
+      document.getElementById('statusPill').innerHTML='<span style="color:var(--amber)">● Server ulandi</span>';
+      addAlert('Server bilan aloqa o\'rnatildi','✅','ok');
+      return;
+    }
+    if(d.type==='esp_disconnected'){
+      clearTimeout(espTimer);
+      document.getElementById('connDot').className='conn-dot';
+      document.getElementById('espWarn').style.display='block';
+      document.getElementById('statusPill').innerHTML='<span style="color:var(--red)">● ESP32 uzildi</span>';
+      addAlert('ESP32 uzildi!','⚠️','err');
+      return;
+    }
+    if(d.type==='sensor'){
+      setEspOnline();
+      updateUI(d);
+      updateAI(d);
+      if(autoMode) runAuto(d);
+    }
   };
-  ws.onclose=()=>{document.getElementById('connDot').className='conn-dot';document.getElementById('statusPill').innerHTML='<span style="color:var(--red)">● Uzildi</span>';addAlert('Server bilan aloqa uzildi','⚡','err');setTimeout(connect,3000);};
+  ws.onclose=()=>{
+    clearTimeout(espTimer);
+    document.getElementById('connDot').className='conn-dot';
+    document.getElementById('statusPill').innerHTML='<span style="color:var(--red)">● Uzildi</span>';
+    addAlert('Server bilan aloqa uzildi','⚡','err');
+    setTimeout(connect,3000);
+  };
 }
 function retryConnect(){document.getElementById('rejOverlay').classList.remove('show');setTimeout(connect,1000);}
 function send(o){if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(o));}
