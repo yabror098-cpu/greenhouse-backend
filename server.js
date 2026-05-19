@@ -3,9 +3,7 @@ const http    = require('http');
 const WebSocket = require('ws');
 const path    = require('path');
 
-// Railway avtomatik PORT beradi
 const PORT = process.env.PORT || 3000;
-
 const app    = express();
 const server = http.createServer(app);
 const wss    = new WebSocket.Server({ server });
@@ -22,6 +20,17 @@ let sensorData      = {
   fan: false, pump1: false, pump2: false
 };
 
+// ===================== PING (ESP32 uzilmasin) =====================
+setInterval(() => {
+  if (espClient && espClient.readyState === WebSocket.OPEN) {
+    espClient.ping();
+    console.log('[Ping] ESP32 ga ping yuborildi');
+  }
+  if (dashboardClient && dashboardClient.readyState === WebSocket.OPEN) {
+    dashboardClient.ping();
+  }
+}, 10000);
+
 // ===================== WEBSOCKET =====================
 wss.on('connection', (ws, req) => {
   const ip = req.socket.remoteAddress;
@@ -37,6 +46,11 @@ wss.on('connection', (ws, req) => {
       ws.clientType = 'esp32';
       console.log('[ESP32] Ulandi!');
       ws.send(JSON.stringify({ status: 'esp32_connected' }));
+
+      // Dashboard ga ESP ulanganini xabar qil
+      if (dashboardClient && dashboardClient.readyState === WebSocket.OPEN) {
+        dashboardClient.send(JSON.stringify({ type: 'esp_connected' }));
+      }
       return;
     }
 
@@ -54,27 +68,33 @@ wss.on('connection', (ws, req) => {
       dashboardClient = ws;
       ws.clientType = 'dashboard';
       console.log(`[Dashboard] Ulandi: ${ip}`);
-      ws.send(JSON.stringify({ type: 'sensor', ...sensorData }));
-      ws.send(JSON.stringify({ type: 'accepted' }));
+
+      // Oxirgi sensor ma'lumotlarini yuborish
+      dashboardClient.send(JSON.stringify({ type: 'sensor', ...sensorData }));
+      dashboardClient.send(JSON.stringify({ type: 'accepted' }));
       return;
     }
 
-    // Dashboard dan buyruq
+    // ESP32 dan sensor ma'lumotlari (role yo'q, faqat sensor data)
+    if (ws.clientType === 'esp32') {
+      sensorData = { ...sensorData, ...data };
+      console.log(`[Sensor] T:${data.temp} S1:${data.zone1_soil}% S2:${data.zone2_soil}% W1:${data.zone1_water}% W2:${data.zone2_water}%`);
+
+      if (dashboardClient && dashboardClient.readyState === WebSocket.OPEN) {
+        dashboardClient.send(JSON.stringify({ type: 'sensor', ...data }));
+      }
+      return;
+    }
+
+    // Dashboard dan buyruq (pump, fan)
     if (ws.clientType === 'dashboard') {
       if (data.cmd) {
         console.log(`[CMD] ${data.cmd} = ${data.state}`);
         if (espClient && espClient.readyState === WebSocket.OPEN) {
           espClient.send(JSON.stringify(data));
+        } else {
+          console.log('[!] ESP32 ulanmagan — buyruq yuborilmadi');
         }
-      }
-      return;
-    }
-
-    // ESP32 dan sensor ma'lumotlari
-    if (ws.clientType === 'esp32') {
-      sensorData = { ...sensorData, ...data };
-      if (dashboardClient && dashboardClient.readyState === WebSocket.OPEN) {
-        dashboardClient.send(JSON.stringify({ type: 'sensor', ...data }));
       }
       return;
     }
@@ -97,6 +117,10 @@ wss.on('connection', (ws, req) => {
   ws.on('error', (err) => {
     console.log('[Xato]', err.message);
   });
+
+  ws.on('pong', () => {
+    console.log(`[Pong] ${ws.clientType || 'unknown'} javob berdi`);
+  });
 });
 
 // ===================== API =====================
@@ -111,7 +135,7 @@ app.get('/api/status', (req, res) => {
 // ===================== SERVER =====================
 server.listen(PORT, () => {
   console.log('================================');
-  console.log(` GREENHOUSE Backend ishga tushdi`);
+  console.log(' GREENHOUSE Backend ishga tushdi');
   console.log(` Port: ${PORT}`);
   console.log('================================');
 });
