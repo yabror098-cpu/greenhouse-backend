@@ -89,6 +89,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); disp
   box-shadow: 0 0 8px var(--red);
 }
 .conn-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); animation: glow 2s infinite; }
+.conn-dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); animation: none; }
 @keyframes glow { 0%,100%{opacity:1} 50%{opacity:.4} }
 
 /* ── MAIN ── */
@@ -814,9 +815,9 @@ function connect(){
   ws.onmessage=(e)=>{
     const d=JSON.parse(e.data);
     if(d.type==='rejected'){document.getElementById('rejMsg').textContent=d.reason;document.getElementById('rejOverlay').classList.add('show');return;}
-    if(d.type==='accepted'){document.getElementById('connDot').className='conn-dot on';document.getElementById('statusPill').innerHTML='<span style="color:var(--green)">● Ulandi</span>';return;}
-    if(d.type==='esp_disconnected'){document.getElementById('espWarn').style.display='block';addAlert('ESP32 uzildi!','⚠️','err');return;}
-    if(d.type==='sensor'){document.getElementById('espWarn').style.display='none';updateUI(d);updateAI(d);if(autoMode)runAuto(d);}
+    if(d.type==='accepted'){document.getElementById('connDot').className='conn-dot warn';document.getElementById('statusPill').innerHTML='<span style="color:var(--amber)">● Server ulandi</span>';return;}
+    if(d.type==='esp_disconnected'){document.getElementById('connDot').className='conn-dot';document.getElementById('espWarn').style.display='block';document.getElementById('statusPill').innerHTML='<span style="color:var(--red)">● ESP32 uzildi</span>';addAlert('ESP32 uzildi!','⚠️','err');return;}
+    if(d.type==='sensor'){document.getElementById('connDot').className='conn-dot on';document.getElementById('espWarn').style.display='none';document.getElementById('statusPill').innerHTML='<span style="color:var(--green)">● Ulandi</span>';updateUI(d);updateAI(d);if(autoMode)runAuto(d);}
   };
   ws.onclose=()=>{document.getElementById('connDot').className='conn-dot';document.getElementById('statusPill').innerHTML='<span style="color:var(--red)">● Uzildi</span>';addAlert('Server bilan aloqa uzildi','⚡','err');setTimeout(connect,3000);};
 }
