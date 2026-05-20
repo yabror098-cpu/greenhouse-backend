@@ -5,446 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GREENHOUSE</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=SF+Pro+Display&display=swap');
-
-:root {
-  --bg:       #000000;
-  --bg1:      #0a0a0a;
-  --bg2:      #111111;
-  --bg3:      #1a1a1a;
-  --bg4:      #222222;
-  --border:   rgba(255,255,255,0.07);
-  --border2:  rgba(255,255,255,0.12);
-  --green:    #30d158;
-  --green2:   #25a244;
-  --blue:     #0a84ff;
-  --red:      #ff453a;
-  --amber:    #ffd60a;
-  --purple:   #bf5af2;
-  --text:     #ffffff;
-  --text2:    rgba(255,255,255,0.55);
-  --text3:    rgba(255,255,255,0.25);
-  --font:     'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --radius:   18px;
-  --sidebar:  72px;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+:root{--bg:#000;--bg1:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--bg4:#222;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);--green:#30d158;--blue:#0a84ff;--red:#ff453a;--amber:#ffd60a;--purple:#bf5af2;--text:#fff;--text2:rgba(255,255,255,.55);--text3:rgba(255,255,255,.25);--font:'Inter',-apple-system,sans-serif;--radius:18px;--sidebar:72px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--text);display:flex}
+.sidebar{width:var(--sidebar);height:100vh;background:var(--bg1);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:20px 0;flex-shrink:0;z-index:100}
+.sb-logo{width:42px;height:42px;background:var(--green);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:32px;flex-shrink:0;box-shadow:0 0 24px rgba(48,209,88,.35)}
+.sb-nav{display:flex;flex-direction:column;gap:4px;flex:1;align-items:center}
+.sb-btn{width:48px;height:48px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;border:none;background:transparent;gap:3px;position:relative}
+.sb-btn:hover{background:var(--bg3)}
+.sb-btn.active{background:rgba(48,209,88,.15)}
+.sb-icon{font-size:20px;color:var(--text3);transition:color .2s}
+.sb-btn.active .sb-icon{color:var(--green)}
+.sb-label{font-size:8px;color:var(--text3);font-weight:500;letter-spacing:.3px}
+.sb-btn.active .sb-label{color:var(--green)}
+.sb-badge{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:50%;border:1.5px solid var(--bg1);display:none}
+.sb-bottom{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
+.conn-dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.conn-dot.on{background:var(--green);box-shadow:0 0 8px var(--green);animation:glow 2s infinite}
+.conn-dot.warn{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.4}}
+.main{flex:1;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.topbar{height:60px;background:var(--bg1);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px;flex-shrink:0}
+.topbar-title{font-size:17px;font-weight:600;flex:1}
+.topbar-sub{font-size:12px;color:var(--text3);font-weight:400;margin-left:10px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.pill{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.pill:hover{border-color:var(--border2);color:var(--text)}
+.pill.active-pill{background:rgba(48,209,88,.12);border-color:rgba(48,209,88,.35);color:var(--green)}
+.time-chip{font-size:12px;color:var(--text3);font-variant-numeric:tabular-nums}
+.page{display:none;flex:1;overflow-y:auto;padding:28px}
+.page.active{display:block}
+.page::-webkit-scrollbar{width:3px}
+.page::-webkit-scrollbar-thumb{background:var(--bg4)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;transition:border-color .3s,transform .2s}
+.kpi:hover{border-color:var(--border2);transform:translateY(-1px)}
+.kpi-label{font-size:12px;color:var(--text3);font-weight:500;letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px}
+.kpi-val{font-size:52px;font-weight:300;line-height:1;letter-spacing:-2px}
+.kpi-unit{font-size:18px;color:var(--text3);font-weight:300}
+.kpi-sub{font-size:12px;color:var(--text3);margin-top:12px}
+.kpi-trend{font-size:11px;padding:2px 7px;border-radius:6px;font-weight:500}
+.trend-up{background:rgba(48,209,88,.12);color:var(--green)}
+.trend-down{background:rgba(255,69,58,.12);color:var(--red)}
+.trend-ok{background:rgba(48,209,88,.12);color:var(--green)}
+.kpi-bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--bg3)}
+.kpi-fill{height:100%;transition:width 1.4s cubic-bezier(.4,0,.2,1);border-radius:0 2px 0 0}
+.zones-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.zone-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:border-color .3s}
+.zone-card.online{border-color:rgba(48,209,88,.2)}
+.zone-card.offline{opacity:.5}
+.zone-card.pending{opacity:.7}
+.zone-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.zone-name{font-size:15px;font-weight:600}
+.zone-status-dot{width:8px;height:8px;border-radius:50%}
+.dot-on{background:var(--green);box-shadow:0 0 6px var(--green);animation:glow 2s infinite}
+.dot-off{background:var(--red)}
+.dot-pend{background:var(--amber)}
+.zone-metric{margin-bottom:14px}
+.zone-metric-label{font-size:11px;color:var(--text3);margin-bottom:6px}
+.zone-metric-val{font-size:28px;font-weight:300;letter-spacing:-1px}
+.zone-metric-unit{font-size:13px;color:var(--text3)}
+.zone-bar{height:3px;background:var(--bg3);border-radius:2px;margin-top:8px;overflow:hidden}
+.zone-bar-fill{height:100%;border-radius:2px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.zone-actions{display:flex;gap:8px;margin-top:18px}
+.z-btn{flex:1;padding:9px 10px;border-radius:11px;border:1px solid var(--border);font-size:11px;font-weight:500;cursor:pointer;transition:all .2s;background:var(--bg2);color:var(--text2);font-family:var(--font)}
+.z-btn:hover:not(:disabled){background:var(--bg3);color:var(--text);border-color:var(--border2)}
+.z-btn.active-pump{background:rgba(48,209,88,.12);color:var(--green);border-color:rgba(48,209,88,.3)}
+.z-btn.active-fan{background:rgba(10,132,255,.12);color:var(--blue);border-color:rgba(10,132,255,.3)}
+.z-btn:disabled{opacity:.3;cursor:not-allowed}
+.pulse-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:4px;animation:glow 1s infinite}
+.bottom-row{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.panel{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.panel-title{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.ai-rec{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.ai-rec:last-child{border-bottom:none;padding-bottom:0}
+.ai-rec-icon{font-size:22px;flex-shrink:0}
+.ai-rec-title{font-size:13px;font-weight:500;margin-bottom:3px}
+.ai-rec-desc{font-size:12px;color:var(--text3);line-height:1.6}
+.ai-rec.c-warn .ai-rec-title{color:var(--amber)}
+.ai-rec.c-ok .ai-rec-title{color:var(--green)}
+.ai-rec.c-red .ai-rec-title{color:var(--red)}
+.ai-rec.c-blue .ai-rec-title{color:var(--blue)}
+/* OB-HAVO */
+.wx-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px}
+.wx-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.wx-icon{font-size:44px;line-height:1}
+.wx-temp{font-size:42px;font-weight:300;letter-spacing:-2px}
+.wx-unit{font-size:16px;color:var(--text3)}
+.wx-desc{font-size:12px;color:var(--text3);margin-top:3px;text-transform:capitalize}
+.wx-city{font-size:11px;color:var(--text3);margin-bottom:12px}
+.wx-details{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.wx-d{background:var(--bg3);border-radius:8px;padding:10px;text-align:center}
+.wx-dv{font-size:16px;font-weight:500;margin-bottom:2px}
+.wx-dl{font-size:10px;color:var(--text3)}
+.wx-tips{display:flex;flex-direction:column;gap:5px}
+.wx-tip{font-size:11px;padding:5px 9px;border-radius:7px}
+.tip-warn{color:var(--amber);background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.2)}
+.tip-ok{color:var(--green);background:rgba(48,209,88,.08);border:1px solid rgba(48,209,88,.2)}
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-panel{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.chart-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.chart-sub{font-size:12px;color:var(--text3);margin-bottom:20px}
+.chart-area{height:160px}
+canvas{width:100%!important}
+/* MAP */
+.map-container{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:16px}
+.gh-outer{border:2px solid rgba(48,209,88,.25);border-radius:20px;padding:32px;background:rgba(48,209,88,.03);position:relative;max-width:700px;margin:0 auto}
+.gh-label-top{text-align:center;font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.gh-blocks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gh-block{border:1px solid var(--border2);border-radius:14px;padding:20px;background:var(--bg2)}
+.gh-block.gh-online{border-color:rgba(48,209,88,.4)}
+.gh-block.gh-offline{border-color:rgba(255,69,58,.3);opacity:.6}
+.gh-block.gh-pending{border-color:rgba(255,214,10,.3);opacity:.75}
+.gh-block-name{font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.gh-sensors{display:flex;flex-direction:column;gap:6px}
+.gh-sensor{display:flex;align-items:center;justify-content:space-between}
+.gh-sensor-name{font-size:11px;color:var(--text3)}
+.gh-sensor-val{font-size:12px;font-weight:500}
+.gh-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:var(--bg1);border:2px solid rgba(48,209,88,.4);display:flex;align-items:center;justify-content:center;font-size:22px;z-index:10}
+/* ALERTS */
+.alerts-list{display:flex;flex-direction:column;gap:10px}
+.alert-item{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:flex-start;gap:14px;animation:slideIn .3s both}
+.alert-item.al-warn{border-left:3px solid var(--amber)}
+.alert-item.al-err{border-left:3px solid var(--red)}
+.alert-item.al-ok{border-left:3px solid var(--green)}
+.alert-item.al-info{border-left:3px solid var(--blue)}
+.al-icon{font-size:20px;flex-shrink:0}
+.al-body{flex:1}
+.al-title{font-size:14px;font-weight:500;margin-bottom:3px}
+.al-time{font-size:11px;color:var(--text3);margin-top:5px}
+.al-badge{font-size:10px;padding:2px 8px;border-radius:6px;font-weight:500;flex-shrink:0}
+.al-badge.warn{background:rgba(255,214,10,.1);color:var(--amber)}
+.al-badge.err{background:rgba(255,69,58,.1);color:var(--red)}
+.al-badge.ok{background:rgba(48,209,88,.1);color:var(--green)}
+/* SETTINGS */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.settings-panel{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.settings-title{font-size:14px;font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:8px;color:var(--text2)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:none;padding-bottom:0}
+.setting-label{font-size:13px}
+.setting-desc{font-size:11px;color:var(--text3);margin-top:2px}
+.setting-right{display:flex;align-items:center;gap:10px}
+.num-input{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--text);font-family:var(--font);width:72px;text-align:center}
+.num-input:focus{outline:none;border-color:var(--green)}
+.toggle{width:44px;height:26px;border-radius:13px;background:var(--bg4);position:relative;cursor:pointer;transition:background .3s;flex-shrink:0}
+.toggle.on{background:var(--green)}
+.toggle-knob{width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:left .25s;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.toggle.on .toggle-knob{left:21px}
+.unit-tag{font-size:11px;color:var(--text3)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:999;backdrop-filter:blur(16px)}
+.overlay.show{display:flex;animation:fadeIn .3s}
+.ov-box{background:var(--bg1);border:1px solid rgba(255,69,58,.3);border-radius:24px;padding:40px;text-align:center;max-width:340px}
+.ov-icon{font-size:48px;display:block;margin-bottom:16px}
+.ov-title{font-size:18px;font-weight:600;color:var(--red);margin-bottom:10px}
+.ov-msg{font-size:13px;color:var(--text3);line-height:1.7;margin-bottom:24px}
+.ov-btn{padding:12px 32px;background:var(--red);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font)}
+.esp-warn{background:rgba(255,69,58,.06);border:1px solid rgba(255,69,58,.2);border-radius:12px;padding:10px 16px;font-size:12px;color:var(--red);margin-bottom:20px;display:none}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border-radius:8px;background:none;border:none;margin-right:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:98;backdrop-filter:blur(4px)}
+.mob-overlay.show{display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .sidebar{position:fixed;left:-80px;top:0;height:100vh;z-index:99;transition:left .3s cubic-bezier(.4,0,.2,1)}
+  .sidebar.mob-open{left:0;box-shadow:4px 0 24px rgba(0,0,0,.5)}
+  .topbar{padding:0 14px;gap:8px}
+  .topbar-title{font-size:14px}
+  .topbar-sub,.time-chip{display:none}
+  #autoTxt{display:none}
+  .page{padding:14px}
+  .kpi-row,.zones-row{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .kpi{padding:16px}
+  .kpi-val{font-size:32px}
+  .zone-card{padding:14px}
+  .zone-metric-val{font-size:22px}
+  .bottom-row,.stats-grid,.settings-grid{grid-template-columns:1fr;gap:12px}
+  .chart-area{height:130px}
+  .gh-blocks{grid-template-columns:1fr 1fr;gap:10px}
+  .gh-outer{padding:14px}
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; }
-body { font-family: var(--font); background: var(--bg); color: var(--text); display: flex; }
-
-/* ── SIDEBAR ── */
-.sidebar {
-  width: var(--sidebar);
-  height: 100vh;
-  background: var(--bg1);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px 0;
-  flex-shrink: 0;
-  z-index: 100;
+@media(max-width:420px){
+  .zones-row{grid-template-columns:1fr}
+  .kpi-val{font-size:28px}
 }
-.sb-logo {
-  width: 42px; height: 42px;
-  background: var(--green);
-  border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  margin-bottom: 32px;
-  flex-shrink: 0;
-  box-shadow: 0 0 24px rgba(48,209,88,.35);
-}
-.sb-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; align-items: center; }
-.sb-btn {
-  width: 48px; height: 48px;
-  border-radius: 13px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  cursor: pointer;
-  transition: all .2s;
-  border: none;
-  background: transparent;
-  gap: 3px;
-  position: relative;
-}
-.sb-btn:hover { background: var(--bg3); }
-.sb-btn.active { background: rgba(48,209,88,.15); }
-.sb-btn.active .sb-icon { color: var(--green); }
-.sb-icon { font-size: 20px; color: var(--text3); transition: color .2s; }
-.sb-btn.active .sb-icon { color: var(--green); }
-.sb-label { font-size: 8px; color: var(--text3); font-weight: 500; letter-spacing: .3px; }
-.sb-btn.active .sb-label { color: var(--green); }
-.sb-badge {
-  position: absolute; top: 6px; right: 6px;
-  width: 8px; height: 8px;
-  background: var(--red);
-  border-radius: 50%;
-  border: 1.5px solid var(--bg1);
-}
-.sb-bottom { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.conn-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 8px var(--red);
-}
-.conn-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); animation: glow 2s infinite; }
-.conn-dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); animation: none; }
-@keyframes glow { 0%,100%{opacity:1} 50%{opacity:.4} }
-
-/* ── MAIN ── */
-.main {
-  flex: 1;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ── TOPBAR ── */
-.topbar {
-  height: 60px;
-  background: var(--bg1);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  padding: 0 28px;
-  gap: 16px;
-  flex-shrink: 0;
-}
-.topbar-title { font-size: 17px; font-weight: 600; flex: 1; }
-.topbar-sub { font-size: 12px; color: var(--text3); font-weight: 400; margin-left: 10px; }
-.topbar-right { display: flex; align-items: center; gap: 12px; }
-.pill {
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 500;
-  border: 1px solid var(--border);
-  background: var(--bg2);
-  color: var(--text2);
-  cursor: pointer;
-  transition: all .2s;
-  display: flex; align-items: center; gap: 6px;
-}
-.pill:hover { border-color: var(--border2); color: var(--text); }
-.pill.active-pill { background: rgba(48,209,88,.12); border-color: rgba(48,209,88,.35); color: var(--green); }
-.time-chip { font-size: 12px; color: var(--text3); font-weight: 400; font-variant-numeric: tabular-nums; }
-
-/* ── PAGES ── */
-.page { display: none; flex: 1; overflow-y: auto; padding: 28px; }
-.page.active { display: block; }
-.page::-webkit-scrollbar { width: 4px; }
-.page::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
-
-/* ── OVERVIEW PAGE ── */
-.kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px; }
-.kpi {
-  background: var(--bg1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  position: relative;
-  overflow: hidden;
-  transition: border-color .3s, transform .2s;
-}
-.kpi:hover { border-color: var(--border2); transform: translateY(-1px); }
-.kpi-label { font-size: 12px; color: var(--text3); font-weight: 500; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 16px; }
-.kpi-val { font-size: 52px; font-weight: 300; line-height: 1; letter-spacing: -2px; }
-.kpi-unit { font-size: 18px; color: var(--text3); font-weight: 300; }
-.kpi-sub { font-size: 12px; color: var(--text3); margin-top: 12px; display: flex; align-items: center; gap: 5px; }
-.kpi-trend { font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 500; }
-.trend-up { background: rgba(48,209,88,.12); color: var(--green); }
-.trend-down { background: rgba(255,69,58,.12); color: var(--red); }
-.trend-ok { background: rgba(48,209,88,.12); color: var(--green); }
-.kpi-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--bg3); }
-.kpi-fill { height: 100%; transition: width 1.4s cubic-bezier(.4,0,.2,1); border-radius: 0 2px 0 0; }
-
-.zones-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px; }
-.zone-card {
-  background: var(--bg1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
-  transition: border-color .3s;
-}
-.zone-card.online { border-color: rgba(48,209,88,.2); }
-.zone-card.offline { opacity: .5; }
-.zone-card.pending { opacity: .7; }
-.zone-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-.zone-name { font-size: 15px; font-weight: 600; }
-.zone-status-dot { width: 8px; height: 8px; border-radius: 50%; }
-.dot-on { background: var(--green); box-shadow: 0 0 6px var(--green); animation: glow 2s infinite; }
-.dot-off { background: var(--red); }
-.dot-pend { background: var(--amber); }
-.zone-metric { margin-bottom: 14px; }
-.zone-metric-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
-.zone-metric-val { font-size: 28px; font-weight: 300; letter-spacing: -1px; }
-.zone-metric-unit { font-size: 13px; color: var(--text3); }
-.zone-bar { height: 3px; background: var(--bg3); border-radius: 2px; margin-top: 8px; overflow: hidden; }
-.zone-bar-fill { height: 100%; border-radius: 2px; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
-.zone-actions { display: flex; gap: 8px; margin-top: 18px; }
-.z-btn {
-  flex: 1; padding: 9px 10px;
-  border-radius: 11px; border: 1px solid var(--border);
-  font-size: 11px; font-weight: 500;
-  cursor: pointer; transition: all .2s;
-  background: var(--bg2); color: var(--text2);
-  font-family: var(--font);
-}
-.z-btn:hover:not(:disabled) { background: var(--bg3); color: var(--text); border-color: var(--border2); }
-.z-btn.active-pump { background: rgba(48,209,88,.12); color: var(--green); border-color: rgba(48,209,88,.3); }
-.z-btn.active-fan { background: rgba(10,132,255,.12); color: var(--blue); border-color: rgba(10,132,255,.3); }
-.z-btn:disabled { opacity: .3; cursor: not-allowed; }
-.pulse-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-right: 4px; animation: glow 1s infinite; }
-
-.bottom-row { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
-.panel {
-  background: var(--bg1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
-}
-.panel-title { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
-.panel-title span { font-size: 16px; }
-
-/* AI recs */
-.ai-rec { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
-.ai-rec:last-child { border-bottom: none; padding-bottom: 0; }
-.ai-rec-icon { font-size: 22px; flex-shrink: 0; }
-.ai-rec-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
-.ai-rec-desc { font-size: 12px; color: var(--text3); line-height: 1.6; }
-.ai-rec.c-warn .ai-rec-title { color: var(--amber); }
-.ai-rec.c-ok .ai-rec-title { color: var(--green); }
-.ai-rec.c-red .ai-rec-title { color: var(--red); }
-.ai-rec.c-blue .ai-rec-title { color: var(--blue); }
-
-/* ── STATS PAGE ── */
-.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.chart-panel {
-  background: var(--bg1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-.chart-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-.chart-sub { font-size: 12px; color: var(--text3); margin-bottom: 20px; }
-.chart-area { height: 160px; position: relative; }
-canvas { width: 100% !important; }
-
-/* ── MAP PAGE ── */
-.map-container {
-  background: var(--bg1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 32px;
-  margin-bottom: 16px;
-}
-.gh-map {
-  max-width: 700px; margin: 0 auto;
-  position: relative;
-}
-.gh-outer {
-  border: 2px solid rgba(48,209,88,.25);
-  border-radius: 20px;
-  padding: 32px;
-  background: rgba(48,209,88,.03);
-  position: relative;
-}
-.gh-label-top {
-  text-align: center;
-  font-size: 11px;
-  color: var(--text3);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
-}
-.gh-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.gh-block {
-  border: 1px solid var(--border2);
-  border-radius: 14px;
-  padding: 20px;
-  background: var(--bg2);
-  position: relative;
-  transition: border-color .3s;
-}
-.gh-block.gh-online { border-color: rgba(48,209,88,.4); }
-.gh-block.gh-offline { border-color: rgba(255,69,58,.3); opacity: .6; }
-.gh-block.gh-pending { border-color: rgba(255,214,10,.3); opacity: .75; }
-.gh-block-name { font-size: 13px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
-.gh-sensors { display: flex; flex-direction: column; gap: 6px; }
-.gh-sensor { display: flex; align-items: center; justify-content: space-between; }
-.gh-sensor-name { font-size: 11px; color: var(--text3); }
-.gh-sensor-val { font-size: 12px; font-weight: 500; }
-.gh-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 60px; height: 60px; border-radius: 50%; background: var(--bg1); border: 2px solid rgba(48,209,88,.4); display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 24px rgba(48,209,88,.15); z-index: 10; }
-.conn-line { position: absolute; background: rgba(48,209,88,.15); pointer-events: none; }
-
-/* ── ALERTS PAGE ── */
-.alerts-list { display: flex; flex-direction: column; gap: 10px; }
-.alert-item {
-  background: var(--bg1);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px 20px;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  animation: slideIn .3s both;
-}
-.alert-item.al-warn { border-left: 3px solid var(--amber); }
-.alert-item.al-err  { border-left: 3px solid var(--red); }
-.alert-item.al-ok   { border-left: 3px solid var(--green); }
-.alert-item.al-info { border-left: 3px solid var(--blue); }
-.al-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
-.al-body { flex: 1; }
-.al-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
-.al-desc { font-size: 12px; color: var(--text3); line-height: 1.5; }
-.al-time { font-size: 11px; color: var(--text3); margin-top: 5px; }
-.al-badge { font-size: 10px; padding: 2px 8px; border-radius: 6px; font-weight: 500; flex-shrink: 0; }
-.al-badge.warn { background: rgba(255,214,10,.1); color: var(--amber); }
-.al-badge.err  { background: rgba(255,69,58,.1);  color: var(--red); }
-.al-badge.ok   { background: rgba(48,209,88,.1);  color: var(--green); }
-
-/* ── SETTINGS PAGE ── */
-.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.settings-panel {
-  background: var(--bg1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-.settings-title { font-size: 14px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; color: var(--text2); }
-.setting-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
-.setting-row:last-child { border-bottom: none; padding-bottom: 0; }
-.setting-label { font-size: 13px; }
-.setting-desc { font-size: 11px; color: var(--text3); margin-top: 2px; }
-.setting-right { display: flex; align-items: center; gap: 10px; }
-.num-input {
-  background: var(--bg2); border: 1px solid var(--border2);
-  border-radius: 8px; padding: 6px 12px;
-  font-size: 13px; color: var(--text); font-family: var(--font);
-  width: 72px; text-align: center;
-}
-.num-input:focus { outline: none; border-color: var(--green); }
-.toggle {
-  width: 44px; height: 26px; border-radius: 13px;
-  background: var(--bg4); position: relative; cursor: pointer;
-  transition: background .3s; flex-shrink: 0;
-}
-.toggle.on { background: var(--green); }
-.toggle-knob {
-  width: 20px; height: 20px; border-radius: 50%;
-  background: #fff; position: absolute;
-  top: 3px; left: 3px; transition: left .25s;
-  box-shadow: 0 1px 4px rgba(0,0,0,.4);
-}
-.toggle.on .toggle-knob { left: 21px; }
-.unit-tag { font-size: 11px; color: var(--text3); }
-
-/* ── OVERLAY ── */
-.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 999; backdrop-filter: blur(16px); }
-.overlay.show { display: flex; animation: fadeIn .3s; }
-.ov-box { background: var(--bg1); border: 1px solid rgba(255,69,58,.3); border-radius: 24px; padding: 40px; text-align: center; max-width: 340px; }
-.ov-icon { font-size: 48px; display: block; margin-bottom: 16px; }
-.ov-title { font-size: 18px; font-weight: 600; color: var(--red); margin-bottom: 10px; }
-.ov-msg { font-size: 13px; color: var(--text3); line-height: 1.7; margin-bottom: 24px; }
-.ov-btn { padding: 12px 32px; background: var(--red); color: #fff; border: none; border-radius: 12px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font); transition: .2s; }
-.ov-btn:hover { background: #c03030; transform: translateY(-1px); }
-
-/* ── ESP WARN ── */
-.esp-warn { background: rgba(255,69,58,.06); border: 1px solid rgba(255,69,58,.2); border-radius: 12px; padding: 10px 16px; font-size: 12px; color: var(--red); margin-bottom: 20px; display: none; }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeIn { from{opacity:0} to{opacity:1} }
-@keyframes slideIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-@keyframes spin { to{transform:rotate(360deg)} }
-.spinning { animation: spin .7s linear infinite; display: inline-block; }
-
-/* ── SCROLLBAR ── */
-.page::-webkit-scrollbar { width: 3px; }
-.page::-webkit-scrollbar-thumb { background: var(--bg4); }
-
-/* ── HAMBURGER ── */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
-  padding: 6px;
-  border-radius: 8px;
-  background: none;
-  border: none;
-  margin-right: 4px;
-}
-.hamburger span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--text2);
-  border-radius: 2px;
-  transition: all .3s;
-}
-.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; }
-.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-.mob-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.6);
-  z-index: 98;
-  backdrop-filter: blur(4px);
-}
-.mob-overlay.show { display: block; }
-
-@media (max-width: 768px) {
-  .hamburger { display: flex; }
-  .sidebar {
-    position: fixed;
-    left: -80px;
-    top: 0;
-    height: 100vh;
-    z-index: 99;
-    transition: left .3s cubic-bezier(.4,0,.2,1);
-  }
-  .sidebar.mob-open {
-    left: 0;
-    box-shadow: 4px 0 24px rgba(0,0,0,.5);
-  }
-  .topbar { padding: 0 14px; gap: 8px; }
-  .topbar-title { font-size: 14px; }
-  .topbar-sub { display: none; }
-  .time-chip { display: none; }
-  .pill { padding: 5px 10px; font-size: 11px; }
-  #autoTxt { display: none; }
-  .page { padding: 14px; }
-  .kpi-row { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .kpi { padding: 16px; }
-  .kpi-val { font-size: 32px; letter-spacing: -1px; }
-  .zones-row { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .zone-card { padding: 14px; }
-  .zone-metric-val { font-size: 22px; }
-  .bottom-row { grid-template-columns: 1fr; gap: 12px; }
-  .stats-grid { grid-template-columns: 1fr; gap: 12px; }
-  .chart-area { height: 130px; }
-  .gh-blocks { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .gh-outer { padding: 14px; }
-  .settings-grid { grid-template-columns: 1fr; gap: 12px; }
-}
-
-@media (max-width: 420px) {
-  .kpi-row { grid-template-columns: 1fr 1fr; }
-  .zones-row { grid-template-columns: 1fr; }
-  .kpi-val { font-size: 28px; }
-  .zone-metric-val { font-size: 20px; }
-}
-
 </style>
 </head>
 <body>
 
-<!-- REJECTED OVERLAY -->
 <div class="overlay" id="rejOverlay">
   <div class="ov-box">
     <span class="ov-icon">🔒</span>
@@ -454,321 +211,103 @@ canvas { width: 100% !important; }
   </div>
 </div>
 
-<!-- SIDEBAR -->
 <div class="sidebar">
   <div class="sb-logo">🌿</div>
   <div class="sb-nav">
-    <button class="sb-btn active" onclick="goPage('overview',this)" title="Asosiy">
-      <span class="sb-icon">⬛</span>
-      <span class="sb-label">Asosiy</span>
-    </button>
-    <button class="sb-btn" onclick="goPage('stats',this)" title="Statistika">
-      <span class="sb-icon">📈</span>
-      <span class="sb-label">Grafik</span>
-    </button>
-    <button class="sb-btn" onclick="goPage('map',this)" title="Xarita">
-      <span class="sb-icon">🗺️</span>
-      <span class="sb-label">Xarita</span>
-    </button>
-    <button class="sb-btn" onclick="goPage('alerts',this)" title="Bildirishnomalar">
-      <span class="sb-icon">🔔</span>
-      <span class="sb-label">Xabar</span>
-      <div class="sb-badge" id="alertBadge"></div>
-    </button>
-    <button class="sb-btn" onclick="goPage('settings',this)" title="Sozlamalar">
-      <span class="sb-icon">⚙️</span>
-      <span class="sb-label">Sozlama</span>
-    </button>
+    <button class="sb-btn active" onclick="goPage('overview',this)"><span class="sb-icon">⬛</span><span class="sb-label">Asosiy</span></button>
+    <button class="sb-btn" onclick="goPage('stats',this)"><span class="sb-icon">📈</span><span class="sb-label">Grafik</span></button>
+    <button class="sb-btn" onclick="goPage('map',this)"><span class="sb-icon">🗺️</span><span class="sb-label">Xarita</span></button>
+    <button class="sb-btn" onclick="goPage('alerts',this)"><span class="sb-icon">🔔</span><span class="sb-label">Xabar</span><div class="sb-badge" id="alertBadge"></div></button>
+    <button class="sb-btn" onclick="goPage('settings',this)"><span class="sb-icon">⚙️</span><span class="sb-label">Sozlama</span></button>
   </div>
-  <div class="sb-bottom">
-    <div class="conn-dot" id="connDot"></div>
-  </div>
+  <div class="sb-bottom"><div class="conn-dot" id="connDot"></div></div>
 </div>
 
-<!-- MAIN -->
 <div class="main">
-
-  <!-- MOB OVERLAY -->
   <div class="mob-overlay" id="mobOverlay" onclick="closeSidebar()"></div>
-
-  <!-- TOPBAR -->
   <div class="topbar">
-    <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="topbar-title" id="pageTitle">
-      Asosiy ko'rinish <span class="topbar-sub" id="pageSub">Barcha zonalar</span>
-    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+    <div class="topbar-title" id="pageTitle">Asosiy ko'rinish <span class="topbar-sub">Barcha zonalar</span></div>
     <div class="topbar-right">
       <div class="time-chip" id="timeClock">--:--:--</div>
-      <div class="pill active-pill" id="autoBtn" onclick="toggleAuto()">
-        <span id="autoIcon">⚙️</span>
-        <span id="autoTxt">Avtonom rejim</span>
-      </div>
-      <div class="pill" id="statusPill">
-        <span id="statusTxt">Ulanmoqda...</span>
-      </div>
+      <div class="pill active-pill" id="autoBtn" onclick="toggleAuto()"><span id="autoIcon">⚙️</span><span id="autoTxt">Avtonom rejim</span></div>
+      <div class="pill" id="statusPill"><span id="statusTxt">Ulanmoqda...</span></div>
     </div>
   </div>
 
-  <!-- ── PAGE: OVERVIEW ── -->
+  <!-- OVERVIEW -->
   <div class="page active" id="page-overview">
     <div class="esp-warn" id="espWarn">⚠ ESP32 serverga ulanmagan — sensorlar ishlamayapti</div>
-
-    <!-- KPI Row -->
     <div class="kpi-row">
-      <div class="kpi">
-        <div class="kpi-label">Harorat</div>
-        <div class="kpi-val" id="kpiTemp" style="color:#fff">--<span class="kpi-unit">°C</span></div>
-        <div class="kpi-sub"><span class="kpi-trend trend-ok" id="kpiTempTrend">—</span></div>
-        <div class="kpi-bar"><div class="kpi-fill" id="kpiTempBar" style="width:0%;background:var(--red)"></div></div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Zona 1 — Namlik</div>
-        <div class="kpi-val" id="kpiS1" style="color:var(--green)">--<span class="kpi-unit">%</span></div>
-        <div class="kpi-sub"><span class="kpi-trend" id="kpiS1Trend">—</span></div>
-        <div class="kpi-bar"><div class="kpi-fill" id="kpiS1Bar" style="width:0%;background:var(--green)"></div></div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Zona 2 — Namlik</div>
-        <div class="kpi-val" id="kpiS2" style="color:var(--green)">--<span class="kpi-unit">%</span></div>
-        <div class="kpi-sub"><span class="kpi-trend" id="kpiS2Trend">—</span></div>
-        <div class="kpi-bar"><div class="kpi-fill" id="kpiS2Bar" style="width:0%;background:var(--green)"></div></div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Ventilyatsiya</div>
-        <div class="kpi-val" id="kpiFan" style="color:var(--blue)">OFF</div>
-        <div class="kpi-sub"><span class="kpi-trend trend-ok" id="kpiFanTrend">Standby</span></div>
-        <div class="kpi-bar"><div class="kpi-fill" id="kpiFanBar" style="width:0%;background:var(--blue)"></div></div>
-      </div>
+      <div class="kpi"><div class="kpi-label">Harorat</div><div class="kpi-val" id="kpiTemp" style="color:#fff">--<span class="kpi-unit">°C</span></div><div class="kpi-sub"><span class="kpi-trend trend-ok" id="kpiTempTrend">—</span></div><div class="kpi-bar"><div class="kpi-fill" id="kpiTempBar" style="width:0%;background:var(--red)"></div></div></div>
+      <div class="kpi"><div class="kpi-label">Zona 1 — Namlik</div><div class="kpi-val" id="kpiS1" style="color:var(--green)">--<span class="kpi-unit">%</span></div><div class="kpi-sub"><span class="kpi-trend" id="kpiS1Trend">—</span></div><div class="kpi-bar"><div class="kpi-fill" id="kpiS1Bar" style="width:0%;background:var(--green)"></div></div></div>
+      <div class="kpi"><div class="kpi-label">Zona 2 — Namlik</div><div class="kpi-val" id="kpiS2" style="color:var(--green)">--<span class="kpi-unit">%</span></div><div class="kpi-sub"><span class="kpi-trend" id="kpiS2Trend">—</span></div><div class="kpi-bar"><div class="kpi-fill" id="kpiS2Bar" style="width:0%;background:var(--green)"></div></div></div>
+      <div class="kpi"><div class="kpi-label">Ventilyatsiya</div><div class="kpi-val" id="kpiFan" style="color:var(--blue)">OFF</div><div class="kpi-sub"><span class="kpi-trend trend-ok" id="kpiFanTrend">Standby</span></div><div class="kpi-bar"><div class="kpi-fill" id="kpiFanBar" style="width:0%;background:var(--blue)"></div></div></div>
     </div>
-
-    <!-- Zone Cards -->
     <div class="zones-row">
-      <!-- ZONA 1 -->
-      <div class="zone-card online" id="zc1">
-        <div class="zone-head">
-          <div class="zone-name">Zona 1 · G'arbiy</div>
-          <div class="zone-status-dot dot-on"></div>
-        </div>
-        <div class="zone-metric">
-          <div class="zone-metric-label">Tuproq namligi</div>
-          <div class="zone-metric-val"><span id="z1sv" style="color:var(--green)">--</span><span class="zone-metric-unit">%</span></div>
-          <div class="zone-bar"><div class="zone-bar-fill" id="z1sb" style="width:0%;background:var(--green)"></div></div>
-        </div>
-        <div class="zone-metric">
-          <div class="zone-metric-label">Suv sathi</div>
-          <div class="zone-metric-val"><span id="z1wv" style="color:var(--blue)">--</span><span class="zone-metric-unit">%</span></div>
-          <div class="zone-bar"><div class="zone-bar-fill" id="z1wb" style="width:0%;background:var(--blue)"></div></div>
-        </div>
-        <div class="zone-actions">
-          <button class="z-btn" id="p1btn" onclick="togglePump(1)">💧 Sug'orish</button>
-          <button class="z-btn" id="fan1btn" onclick="toggleFan()">🌀 Ventilyatsiya</button>
-        </div>
+      <div class="zone-card online">
+        <div class="zone-head"><div class="zone-name">Zona 1 · G'arbiy</div><div class="zone-status-dot dot-on"></div></div>
+        <div class="zone-metric"><div class="zone-metric-label">Tuproq namligi</div><div class="zone-metric-val"><span id="z1sv" style="color:var(--green)">--</span><span class="zone-metric-unit">%</span></div><div class="zone-bar"><div class="zone-bar-fill" id="z1sb" style="width:0%;background:var(--green)"></div></div></div>
+        <div class="zone-metric"><div class="zone-metric-label">Suv sathi</div><div class="zone-metric-val"><span id="z1wv" style="color:var(--blue)">--</span><span class="zone-metric-unit">%</span></div><div class="zone-bar"><div class="zone-bar-fill" id="z1wb" style="width:0%;background:var(--blue)"></div></div></div>
+        <div class="zone-actions"><button class="z-btn" id="p1btn" onclick="togglePump(1)">💧 Sug'orish</button><button class="z-btn" id="fan1btn" onclick="toggleFan()">🌀 Ventilyatsiya</button></div>
       </div>
-
-      <!-- ZONA 2 -->
-      <div class="zone-card online" id="zc2">
-        <div class="zone-head">
-          <div class="zone-name">Zona 2 · Sharqiy</div>
-          <div class="zone-status-dot dot-on"></div>
-        </div>
-        <div class="zone-metric">
-          <div class="zone-metric-label">Tuproq namligi</div>
-          <div class="zone-metric-val"><span id="z2sv" style="color:var(--green)">--</span><span class="zone-metric-unit">%</span></div>
-          <div class="zone-bar"><div class="zone-bar-fill" id="z2sb" style="width:0%;background:var(--green)"></div></div>
-        </div>
-        <div class="zone-metric">
-          <div class="zone-metric-label">Suv sathi</div>
-          <div class="zone-metric-val"><span id="z2wv" style="color:var(--blue)">--</span><span class="zone-metric-unit">%</span></div>
-          <div class="zone-bar"><div class="zone-bar-fill" id="z2wb" style="width:0%;background:var(--blue)"></div></div>
-        </div>
-        <div class="zone-actions">
-          <button class="z-btn" id="p2btn" onclick="togglePump(2)">💧 Sug'orish</button>
-          <button class="z-btn" id="fan2btn" onclick="toggleFan()">🌀 Ventilyatsiya</button>
-        </div>
+      <div class="zone-card online">
+        <div class="zone-head"><div class="zone-name">Zona 2 · Sharqiy</div><div class="zone-status-dot dot-on"></div></div>
+        <div class="zone-metric"><div class="zone-metric-label">Tuproq namligi</div><div class="zone-metric-val"><span id="z2sv" style="color:var(--green)">--</span><span class="zone-metric-unit">%</span></div><div class="zone-bar"><div class="zone-bar-fill" id="z2sb" style="width:0%;background:var(--green)"></div></div></div>
+        <div class="zone-metric"><div class="zone-metric-label">Suv sathi</div><div class="zone-metric-val"><span id="z2wv" style="color:var(--blue)">--</span><span class="zone-metric-unit">%</span></div><div class="zone-bar"><div class="zone-bar-fill" id="z2wb" style="width:0%;background:var(--blue)"></div></div></div>
+        <div class="zone-actions"><button class="z-btn" id="p2btn" onclick="togglePump(2)">💧 Sug'orish</button><button class="z-btn" id="fan2btn" onclick="toggleFan()">🌀 Ventilyatsiya</button></div>
       </div>
-
-      <!-- ZONA 3 (mock) -->
       <div class="zone-card pending">
-        <div class="zone-head">
-          <div class="zone-name">Zona 3 · Shimoliy</div>
-          <div class="zone-status-dot dot-pend"></div>
-        </div>
-        <div class="zone-metric">
-          <div class="zone-metric-label">Tuproq namligi</div>
-          <div class="zone-metric-val"><span style="color:var(--text3)">--</span><span class="zone-metric-unit">%</span></div>
-          <div class="zone-bar"><div class="zone-bar-fill" style="width:0%"></div></div>
-        </div>
-        <div class="zone-metric">
-          <div class="zone-metric-label">Suv sathi</div>
-          <div class="zone-metric-val"><span style="color:var(--text3)">--</span><span class="zone-metric-unit">%</span></div>
-          <div class="zone-bar"><div class="zone-bar-fill" style="width:0%"></div></div>
-        </div>
-        <div class="zone-actions">
-          <button class="z-btn" disabled>💧 Sug'orish</button>
-          <button class="z-btn" disabled>🌀 Ventilyatsiya</button>
-        </div>
+        <div class="zone-head"><div class="zone-name">Zona 3 · Shimoliy</div><div class="zone-status-dot dot-pend"></div></div>
+        <div class="zone-metric"><div class="zone-metric-label">Tuproq namligi</div><div class="zone-metric-val"><span style="color:var(--text3)">--</span><span class="zone-metric-unit">%</span></div><div class="zone-bar"><div class="zone-bar-fill" style="width:0%"></div></div></div>
+        <div class="zone-metric"><div class="zone-metric-label">Suv sathi</div><div class="zone-metric-val"><span style="color:var(--text3)">--</span><span class="zone-metric-unit">%</span></div><div class="zone-bar"><div class="zone-bar-fill" style="width:0%"></div></div></div>
+        <div class="zone-actions"><button class="z-btn" disabled>💧 Sug'orish</button><button class="z-btn" disabled>🌀 Ventilyatsiya</button></div>
       </div>
-
-      <!-- ZONA 4 (offline) -->
       <div class="zone-card offline">
-        <div class="zone-head">
-          <div class="zone-name">Zona 4 · Janubiy</div>
-          <div class="zone-status-dot dot-off"></div>
-        </div>
-        <div class="zone-metric">
-          <div class="zone-metric-label">Tuproq namligi</div>
-          <div class="zone-metric-val"><span style="color:var(--text3)">—</span></div>
-        </div>
-        <div class="zone-metric">
-          <div class="zone-metric-label">Suv sathi</div>
-          <div class="zone-metric-val"><span style="color:var(--text3)">—</span></div>
-        </div>
-        <div class="zone-actions">
-          <button class="z-btn" disabled>Offline</button>
-        </div>
+        <div class="zone-head"><div class="zone-name">Zona 4 · Janubiy</div><div class="zone-status-dot dot-off"></div></div>
+        <div class="zone-metric"><div class="zone-metric-label">Tuproq namligi</div><div class="zone-metric-val"><span style="color:var(--text3)">—</span></div></div>
+        <div class="zone-metric"><div class="zone-metric-label">Suv sathi</div><div class="zone-metric-val"><span style="color:var(--text3)">—</span></div></div>
+        <div class="zone-actions"><button class="z-btn" disabled>Offline</button></div>
       </div>
     </div>
-
-    <!-- Bottom Row -->
     <div class="bottom-row">
-      <!-- Weather -->
       <div class="panel">
-        <div class="panel-title"><span>🌤</span> Ob-havo va choralar</div>
-        <div id="weatherPanel">
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
-            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px">
-              <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Bugun</div>
-              <div style="font-size:28px;margin-bottom:6px">☀️</div>
-              <div style="font-size:22px;font-weight:300;letter-spacing:-1px">34°</div>
-              <div style="font-size:11px;color:var(--text3);margin-top:4px">min 21°</div>
-              <div style="margin-top:12px;display:flex;flex-direction:column;gap:5px">
-                <div style="font-size:10px;color:var(--amber);background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.2);border-radius:6px;padding:4px 8px">⚡ 14:00–17:00 ventilyatsiya</div>
-                <div style="font-size:10px;color:var(--green);background:rgba(48,209,88,.08);border:1px solid rgba(48,209,88,.2);border-radius:6px;padding:4px 8px">✓ Ertalab sug'orish optimal</div>
-              </div>
-            </div>
-            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px">
-              <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Ertaga</div>
-              <div style="font-size:28px;margin-bottom:6px">⛅</div>
-              <div style="font-size:22px;font-weight:300;letter-spacing:-1px">29°</div>
-              <div style="font-size:11px;color:var(--text3);margin-top:4px">min 18°</div>
-              <div style="margin-top:12px;display:flex;flex-direction:column;gap:5px">
-                <div style="font-size:10px;color:var(--green);background:rgba(48,209,88,.08);border:1px solid rgba(48,209,88,.2);border-radius:6px;padding:4px 8px">✓ Sug'orish: 08:00 tavsiya</div>
-                <div style="font-size:10px;color:var(--text3);background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:4px 8px">· Ventilyatsiya: 13:00</div>
-              </div>
-            </div>
-            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px">
-              <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Indin</div>
-              <div style="font-size:28px;margin-bottom:6px">🌧️</div>
-              <div style="font-size:22px;font-weight:300;letter-spacing:-1px">22°</div>
-              <div style="font-size:11px;color:var(--text3);margin-top:4px">min 14°</div>
-              <div style="margin-top:12px;display:flex;flex-direction:column;gap:5px">
-                <div style="font-size:10px;color:var(--green);background:rgba(48,209,88,.08);border:1px solid rgba(48,209,88,.2);border-radius:6px;padding:4px 8px">✓ Sug'orish shart emas</div>
-                <div style="font-size:10px;color:var(--amber);background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.2);border-radius:6px;padding:4px 8px">⚠ Namlik oshadi — nazorat</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="panel-title"><span>🌤</span> Toshkent ob-havosi</div>
+        <div id="weatherPanel"><div style="color:var(--text3);font-size:13px;padding:20px 0;text-align:center">Ob-havo yuklanmoqda...</div></div>
       </div>
-
-      <!-- AI -->
       <div class="panel">
         <div class="panel-title"><span>🤖</span> AI Tavsiyalar</div>
-        <div id="aiRecs">
-          <div class="ai-rec c-ok">
-            <div class="ai-rec-icon">✅</div>
-            <div><div class="ai-rec-title">Tizim normal</div><div class="ai-rec-desc">Barcha ko'rsatkichlar maqbul diapazonida.</div></div>
-          </div>
-        </div>
+        <div id="aiRecs"><div class="ai-rec c-ok"><div class="ai-rec-icon">✅</div><div><div class="ai-rec-title">Tizim normal</div><div class="ai-rec-desc">Barcha ko'rsatkichlar maqbul diapazonida.</div></div></div></div>
       </div>
     </div>
   </div>
 
-  <!-- ── PAGE: STATS ── -->
+  <!-- STATS -->
   <div class="page" id="page-stats">
-    <div style="margin-bottom:20px">
-      <div style="font-size:22px;font-weight:300;margin-bottom:4px">Statistika va tarix</div>
-      <div style="font-size:13px;color:var(--text3)">Oxirgi 20 ta o'lchov</div>
-    </div>
+    <div style="margin-bottom:20px"><div style="font-size:22px;font-weight:300;margin-bottom:4px">Statistika va tarix</div><div style="font-size:13px;color:var(--text3)">Oxirgi 20 ta o'lchov</div></div>
     <div class="stats-grid">
-      <div class="chart-panel">
-        <div class="chart-title">Harorat</div>
-        <div class="chart-sub">°C · Real-time</div>
-        <div class="chart-area"><canvas id="cTemp"></canvas></div>
-      </div>
-      <div class="chart-panel">
-        <div class="chart-title">Zona 1 — Tuproq namligi</div>
-        <div class="chart-sub">% · Real-time</div>
-        <div class="chart-area"><canvas id="cS1"></canvas></div>
-      </div>
-      <div class="chart-panel">
-        <div class="chart-title">Zona 2 — Tuproq namligi</div>
-        <div class="chart-sub">% · Real-time</div>
-        <div class="chart-area"><canvas id="cS2"></canvas></div>
-      </div>
-      <div class="chart-panel">
-        <div class="chart-title">Suv sathi — Ikkala zona</div>
-        <div class="chart-sub">% · Real-time</div>
-        <div class="chart-area"><canvas id="cW"></canvas></div>
-      </div>
+      <div class="chart-panel"><div class="chart-title">Harorat</div><div class="chart-sub">°C · Real-time</div><div class="chart-area"><canvas id="cTemp"></canvas></div></div>
+      <div class="chart-panel"><div class="chart-title">Zona 1 — Tuproq namligi</div><div class="chart-sub">% · Real-time</div><div class="chart-area"><canvas id="cS1"></canvas></div></div>
+      <div class="chart-panel"><div class="chart-title">Zona 2 — Tuproq namligi</div><div class="chart-sub">% · Real-time</div><div class="chart-area"><canvas id="cS2"></canvas></div></div>
+      <div class="chart-panel"><div class="chart-title">Suv sathi — Ikkala zona</div><div class="chart-sub">% · Real-time</div><div class="chart-area"><canvas id="cW"></canvas></div></div>
     </div>
   </div>
 
-  <!-- ── PAGE: MAP ── -->
+  <!-- MAP -->
   <div class="page" id="page-map">
-    <div style="margin-bottom:20px">
-      <div style="font-size:22px;font-weight:300;margin-bottom:4px">Issiqxona rejasi</div>
-      <div style="font-size:13px;color:var(--text3)">Bloklarning joylashuvi va holati</div>
-    </div>
+    <div style="margin-bottom:20px"><div style="font-size:22px;font-weight:300;margin-bottom:4px">Issiqxona rejasi</div><div style="font-size:13px;color:var(--text3)">Bloklarning joylashuvi va holati</div></div>
     <div class="map-container">
-      <div class="gh-map">
-        <div class="gh-outer">
-          <div class="gh-label-top">GREENHOUSE — 4 ta zona</div>
-          <div class="gh-blocks">
-            <div class="gh-block gh-online">
-              <div class="gh-block-name"><span class="zone-status-dot dot-on" style="width:7px;height:7px;display:inline-block"></span>Zona 1 · G'arbiy</div>
-              <div class="gh-sensors">
-                <div class="gh-sensor"><span class="gh-sensor-name">Namlik</span><span class="gh-sensor-val" style="color:var(--green)" id="m1sv">--%</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Suv</span><span class="gh-sensor-val" style="color:var(--blue)" id="m1wv">--%</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Harorat</span><span class="gh-sensor-val" id="m1tv">--°C</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Motor</span><span class="gh-sensor-val" id="m1ps" style="color:var(--text3)">OFF</span></div>
-              </div>
-            </div>
-            <div class="gh-block gh-online">
-              <div class="gh-block-name"><span class="zone-status-dot dot-on" style="width:7px;height:7px;display:inline-block"></span>Zona 2 · Sharqiy</div>
-              <div class="gh-sensors">
-                <div class="gh-sensor"><span class="gh-sensor-name">Namlik</span><span class="gh-sensor-val" style="color:var(--green)" id="m2sv">--%</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Suv</span><span class="gh-sensor-val" style="color:var(--blue)" id="m2wv">--%</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Harorat</span><span class="gh-sensor-val" id="m2tv">--°C</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Motor</span><span class="gh-sensor-val" id="m2ps" style="color:var(--text3)">OFF</span></div>
-              </div>
-            </div>
-            <div class="gh-block gh-pending">
-              <div class="gh-block-name"><span class="zone-status-dot dot-pend" style="width:7px;height:7px;display:inline-block"></span>Zona 3 · Shimoliy</div>
-              <div class="gh-sensors">
-                <div class="gh-sensor"><span class="gh-sensor-name">Namlik</span><span class="gh-sensor-val" style="color:var(--text3)">Kutilmoqda</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Suv</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Harorat</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Motor</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div>
-              </div>
-            </div>
-            <div class="gh-block gh-offline">
-              <div class="gh-block-name"><span class="zone-status-dot dot-off" style="width:7px;height:7px;display:inline-block"></span>Zona 4 · Janubiy</div>
-              <div class="gh-sensors">
-                <div class="gh-sensor"><span class="gh-sensor-name">Namlik</span><span class="gh-sensor-val" style="color:var(--red)">Offline</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Suv</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Harorat</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div>
-                <div class="gh-sensor"><span class="gh-sensor-name">Motor</span><span class="gh-sensor-val" style="color:var(--red)">Offline</span></div>
-              </div>
-            </div>
-          </div>
-          <!-- center hub -->
-          <div class="gh-center">📡</div>
+      <div class="gh-outer">
+        <div class="gh-label-top">GREENHOUSE — 4 ta zona</div>
+        <div class="gh-blocks">
+          <div class="gh-block gh-online"><div class="gh-block-name"><span class="zone-status-dot dot-on" style="width:7px;height:7px;display:inline-block"></span>Zona 1 · G'arbiy</div><div class="gh-sensors"><div class="gh-sensor"><span class="gh-sensor-name">Namlik</span><span class="gh-sensor-val" style="color:var(--green)" id="m1sv">--%</span></div><div class="gh-sensor"><span class="gh-sensor-name">Suv</span><span class="gh-sensor-val" style="color:var(--blue)" id="m1wv">--%</span></div><div class="gh-sensor"><span class="gh-sensor-name">Harorat</span><span class="gh-sensor-val" id="m1tv">--°C</span></div><div class="gh-sensor"><span class="gh-sensor-name">Motor</span><span class="gh-sensor-val" id="m1ps" style="color:var(--text3)">OFF</span></div></div></div>
+          <div class="gh-block gh-online"><div class="gh-block-name"><span class="zone-status-dot dot-on" style="width:7px;height:7px;display:inline-block"></span>Zona 2 · Sharqiy</div><div class="gh-sensors"><div class="gh-sensor"><span class="gh-sensor-name">Namlik</span><span class="gh-sensor-val" style="color:var(--green)" id="m2sv">--%</span></div><div class="gh-sensor"><span class="gh-sensor-name">Suv</span><span class="gh-sensor-val" style="color:var(--blue)" id="m2wv">--%</span></div><div class="gh-sensor"><span class="gh-sensor-name">Harorat</span><span class="gh-sensor-val" id="m2tv">--°C</span></div><div class="gh-sensor"><span class="gh-sensor-name">Motor</span><span class="gh-sensor-val" id="m2ps" style="color:var(--text3)">OFF</span></div></div></div>
+          <div class="gh-block gh-pending"><div class="gh-block-name"><span class="zone-status-dot dot-pend" style="width:7px;height:7px;display:inline-block"></span>Zona 3 · Shimoliy</div><div class="gh-sensors"><div class="gh-sensor"><span class="gh-sensor-name">Namlik</span><span class="gh-sensor-val" style="color:var(--text3)">Kutilmoqda</span></div><div class="gh-sensor"><span class="gh-sensor-name">Suv</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div><div class="gh-sensor"><span class="gh-sensor-name">Harorat</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div><div class="gh-sensor"><span class="gh-sensor-name">Motor</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div></div></div>
+          <div class="gh-block gh-offline"><div class="gh-block-name"><span class="zone-status-dot dot-off" style="width:7px;height:7px;display:inline-block"></span>Zona 4 · Janubiy</div><div class="gh-sensors"><div class="gh-sensor"><span class="gh-sensor-name">Namlik</span><span class="gh-sensor-val" style="color:var(--red)">Offline</span></div><div class="gh-sensor"><span class="gh-sensor-name">Suv</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div><div class="gh-sensor"><span class="gh-sensor-name">Harorat</span><span class="gh-sensor-val" style="color:var(--text3)">—</span></div><div class="gh-sensor"><span class="gh-sensor-name">Motor</span><span class="gh-sensor-val" style="color:var(--red)">Offline</span></div></div></div>
         </div>
+        <div class="gh-center">📡</div>
       </div>
     </div>
-    <!-- Legend -->
     <div style="display:flex;gap:16px;flex-wrap:wrap">
       <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span class="zone-status-dot dot-on" style="width:8px;height:8px;display:inline-block"></span>Online</div>
       <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)"><span class="zone-status-dot dot-pend" style="width:8px;height:8px;display:inline-block"></span>Kutilmoqda</div>
@@ -776,184 +315,133 @@ canvas { width: 100% !important; }
     </div>
   </div>
 
-  <!-- ── PAGE: ALERTS ── -->
+  <!-- ALERTS -->
   <div class="page" id="page-alerts">
     <div style="margin-bottom:20px;display:flex;align-items:center;justify-content:space-between">
-      <div>
-        <div style="font-size:22px;font-weight:300;margin-bottom:4px">Bildirishnomalar</div>
-        <div style="font-size:13px;color:var(--text3)">Tizim xabarlari va hodisalar tarixi</div>
-      </div>
+      <div><div style="font-size:22px;font-weight:300;margin-bottom:4px">Bildirishnomalar</div><div style="font-size:13px;color:var(--text3)">Tizim xabarlari va hodisalar tarixi</div></div>
       <button onclick="clearAlerts()" style="padding:8px 16px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);color:var(--text3);font-size:12px;cursor:pointer;font-family:var(--font)">Barchasini o'chirish</button>
     </div>
     <div class="alerts-list" id="alertsList">
-      <div class="alert-item al-ok" style="animation-delay:.05s">
-        <div class="al-icon">✅</div>
-        <div class="al-body">
-          <div class="al-title">Tizim ishga tushdi</div>
-          <div class="al-desc">GREENHOUSE monitoring tizimi muvaffaqiyatli ishga tushdi.</div>
-          <div class="al-time" id="startTime">—</div>
-        </div>
-        <div class="al-badge ok">OK</div>
-      </div>
+      <div class="alert-item al-ok"><div class="al-icon">✅</div><div class="al-body"><div class="al-title">Tizim ishga tushdi</div><div class="al-time" id="startTime">—</div></div><div class="al-badge ok">OK</div></div>
     </div>
   </div>
 
-  <!-- ── PAGE: SETTINGS ── -->
+  <!-- SETTINGS -->
   <div class="page" id="page-settings">
-    <div style="margin-bottom:24px">
-      <div style="font-size:22px;font-weight:300;margin-bottom:4px">Sozlamalar</div>
-      <div style="font-size:13px;color:var(--text3)">Tizim chegaralari va parametrlar</div>
-    </div>
+    <div style="margin-bottom:24px"><div style="font-size:22px;font-weight:300;margin-bottom:4px">Sozlamalar</div><div style="font-size:13px;color:var(--text3)">Tizim chegaralari va parametrlar</div></div>
     <div class="settings-grid">
       <div class="settings-panel">
         <div class="settings-title"><span>🌡️</span> Harorat</div>
-        <div class="setting-row">
-          <div><div class="setting-label">Maksimal harorat</div><div class="setting-desc">Oshsa ventilatsiya yonadi</div></div>
-          <div class="setting-right"><input class="num-input" id="cfg-tempMax" type="number" value="32"><span class="unit-tag">°C</span></div>
-        </div>
-        <div class="setting-row">
-          <div><div class="setting-label">Minimal harorat</div><div class="setting-desc">Tushsa ventilatsiya o'chadi</div></div>
-          <div class="setting-right"><input class="num-input" id="cfg-tempMin" type="number" value="28"><span class="unit-tag">°C</span></div>
-        </div>
+        <div class="setting-row"><div><div class="setting-label">Maksimal harorat</div><div class="setting-desc">Oshsa ventilatsiya yonadi</div></div><div class="setting-right"><input class="num-input" id="cfg-tempMax" type="number" value="32"><span class="unit-tag">°C</span></div></div>
+        <div class="setting-row"><div><div class="setting-label">Minimal harorat</div><div class="setting-desc">Tushsa ventilatsiya o'chadi</div></div><div class="setting-right"><input class="num-input" id="cfg-tempMin" type="number" value="28"><span class="unit-tag">°C</span></div></div>
       </div>
       <div class="settings-panel">
         <div class="settings-title"><span>💧</span> Namlik chegaralari</div>
-        <div class="setting-row">
-          <div><div class="setting-label">Minimal namlik</div><div class="setting-desc">Tushsa motor yonadi</div></div>
-          <div class="setting-right"><input class="num-input" id="cfg-soilMin" type="number" value="40"><span class="unit-tag">%</span></div>
-        </div>
-        <div class="setting-row">
-          <div><div class="setting-label">Maksimal namlik</div><div class="setting-desc">Oshsa motor o'chadi</div></div>
-          <div class="setting-right"><input class="num-input" id="cfg-soilMax" type="number" value="65"><span class="unit-tag">%</span></div>
-        </div>
+        <div class="setting-row"><div><div class="setting-label">Minimal namlik</div><div class="setting-desc">Tushsa motor yonadi</div></div><div class="setting-right"><input class="num-input" id="cfg-soilMin" type="number" value="40"><span class="unit-tag">%</span></div></div>
+        <div class="setting-row"><div><div class="setting-label">Maksimal namlik</div><div class="setting-desc">Oshsa motor o'chadi</div></div><div class="setting-right"><input class="num-input" id="cfg-soilMax" type="number" value="65"><span class="unit-tag">%</span></div></div>
       </div>
       <div class="settings-panel">
         <div class="settings-title"><span>🔔</span> Bildirishnomalar</div>
-        <div class="setting-row">
-          <div><div class="setting-label">Harorat ogohlantirishi</div><div class="setting-desc">Kritik haroratda xabar</div></div>
-          <div class="setting-right"><div class="toggle on" id="tog1" onclick="toggleSetting('tog1')"><div class="toggle-knob"></div></div></div>
-        </div>
-        <div class="setting-row">
-          <div><div class="setting-label">Namlik ogohlantirishi</div><div class="setting-desc">Past namlikda xabar</div></div>
-          <div class="setting-right"><div class="toggle on" id="tog2" onclick="toggleSetting('tog2')"><div class="toggle-knob"></div></div></div>
-        </div>
-        <div class="setting-row">
-          <div><div class="setting-label">ESP32 ulanish xatosi</div><div class="setting-desc">Sensor uzilganda xabar</div></div>
-          <div class="setting-right"><div class="toggle on" id="tog3" onclick="toggleSetting('tog3')"><div class="toggle-knob"></div></div></div>
-        </div>
+        <div class="setting-row"><div><div class="setting-label">Harorat ogohlantirishi</div><div class="setting-desc">Kritik haroratda xabar</div></div><div class="setting-right"><div class="toggle on" id="tog1" onclick="toggleSetting('tog1')"><div class="toggle-knob"></div></div></div></div>
+        <div class="setting-row"><div><div class="setting-label">Namlik ogohlantirishi</div><div class="setting-desc">Past namlikda xabar</div></div><div class="setting-right"><div class="toggle on" id="tog2" onclick="toggleSetting('tog2')"><div class="toggle-knob"></div></div></div></div>
+        <div class="setting-row"><div><div class="setting-label">ESP32 ulanish xatosi</div><div class="setting-desc">Sensor uzilganda xabar</div></div><div class="setting-right"><div class="toggle on" id="tog3" onclick="toggleSetting('tog3')"><div class="toggle-knob"></div></div></div></div>
       </div>
       <div class="settings-panel">
         <div class="settings-title"><span>⚙️</span> Avtonom rejim</div>
-        <div class="setting-row">
-          <div><div class="setting-label">Avtomatik sug'orish</div><div class="setting-desc">Motor avtomatik yonadi/o'chadi</div></div>
-          <div class="setting-right"><div class="toggle on" id="tog4" onclick="toggleSetting('tog4')"><div class="toggle-knob"></div></div></div>
-        </div>
-        <div class="setting-row">
-          <div><div class="setting-label">Avtomatik ventilyatsiya</div><div class="setting-desc">Fan harorat asosida</div></div>
-          <div class="setting-right"><div class="toggle on" id="tog5" onclick="toggleSetting('tog5')"><div class="toggle-knob"></div></div></div>
-        </div>
-        <div class="setting-row">
-          <div><div class="setting-label">Tizim versiyasi</div><div class="setting-desc">ESP-NOW · Offline-First</div></div>
-          <div class="setting-right" style="font-size:12px;color:var(--text3);font-variant-numeric:tabular-nums">v2.4.1</div>
-        </div>
+        <div class="setting-row"><div><div class="setting-label">Avtomatik sug'orish</div><div class="setting-desc">Motor avtomatik yonadi/o'chadi</div></div><div class="setting-right"><div class="toggle on" id="tog4" onclick="toggleSetting('tog4')"><div class="toggle-knob"></div></div></div></div>
+        <div class="setting-row"><div><div class="setting-label">Avtomatik ventilyatsiya</div><div class="setting-desc">Fan harorat asosida</div></div><div class="setting-right"><div class="toggle on" id="tog5" onclick="toggleSetting('tog5')"><div class="toggle-knob"></div></div></div></div>
+        <div class="setting-row"><div><div class="setting-label">Tizim versiyasi</div><div class="setting-desc">Render.com · WebSocket</div></div><div class="setting-right" style="font-size:12px;color:var(--text3)">v3.0.0</div></div>
       </div>
     </div>
   </div>
-
-</div><!-- /main -->
+</div>
 
 <script>
-// ─── STATE ───────────────────────────────────────────────────────────────────
 let ws, pump1=false, pump2=false, fan=false, autoMode=false;
-const WS_URL = (location.protocol==='https:'?'wss://':'ws://')+window.location.host;
-const hist = {temp:[],s1:[],s2:[],w1:[],w2:[]};
-const MAX = 20;
-let alertCount = 0;
+const WS_URL=(location.protocol==='https:'?'wss://':'ws://')+window.location.host;
+const hist={temp:[],s1:[],s2:[],w1:[],w2:[]};
+const MAX=20;
 
-// ─── MOBILE SIDEBAR ─────────────────────────────────────────────────────────
-function toggleSidebar() {
-  const sb = document.querySelector('.sidebar');
-  const hb = document.getElementById('hamburger');
-  const ov = document.getElementById('mobOverlay');
-  sb.classList.toggle('mob-open');
-  hb.classList.toggle('open');
-  ov.classList.toggle('show');
-}
-function closeSidebar() {
-  const sb = document.querySelector('.sidebar');
-  const hb = document.getElementById('hamburger');
-  const ov = document.getElementById('mobOverlay');
-  sb.classList.remove('mob-open');
-  hb.classList.remove('open');
-  ov.classList.remove('show');
-}
+// MOBILE
+function toggleSidebar(){const sb=document.querySelector('.sidebar'),hb=document.getElementById('hamburger'),ov=document.getElementById('mobOverlay');sb.classList.toggle('mob-open');hb.classList.toggle('open');ov.classList.toggle('show')}
+function closeSidebar(){const sb=document.querySelector('.sidebar'),hb=document.getElementById('hamburger'),ov=document.getElementById('mobOverlay');sb.classList.remove('mob-open');hb.classList.remove('open');ov.classList.remove('show')}
 
-// ─── CLOCK ───────────────────────────────────────────────────────────────────
-function tick(){
-  const n=new Date();
-  document.getElementById('timeClock').textContent=n.toLocaleTimeString('uz-UZ');
-}
-setInterval(tick,1000); tick();
+// CLOCK
+setInterval(()=>{document.getElementById('timeClock').textContent=new Date().toLocaleTimeString('uz-UZ')},1000);
 document.getElementById('startTime').textContent=new Date().toLocaleTimeString('uz-UZ');
 
-// ─── NAVIGATION ──────────────────────────────────────────────────────────────
-function goPage(id, btn){
-  if(window.innerWidth <= 768) closeSidebar();
+// NAVIGATION
+function goPage(id,btn){
+  if(window.innerWidth<=768)closeSidebar();
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  if(btn)btn.classList.add('active');
   const titles={overview:'Asosiy ko\'rinish',stats:'Statistika',map:'Issiqxona xaritasi',alerts:'Bildirishnomalar',settings:'Sozlamalar'};
   const subs={overview:'Barcha zonalar',stats:'Real-time grafik',map:'Blok joylashuvi',alerts:'Hodisalar tarixi',settings:'Tizim konfiguratsiyasi'};
   document.getElementById('pageTitle').innerHTML=titles[id]+'<span class="topbar-sub">'+subs[id]+'</span>';
-  if(id==='alerts') document.getElementById('alertBadge').style.display='none';
-  if(id==='stats') setTimeout(drawAllCharts,100);
+  if(id==='alerts')document.getElementById('alertBadge').style.display='none';
+  if(id==='stats')setTimeout(drawAllCharts,100);
 }
 
-// ─── WEBSOCKET ───────────────────────────────────────────────────────────────
-let espTimer = null;
+// OB-HAVO
+function getWxIcon(c){
+  const m={'01d':'☀️','01n':'🌙','02d':'⛅','02n':'⛅','03d':'☁️','03n':'☁️','04d':'☁️','04n':'☁️','09d':'🌧️','09n':'🌧️','10d':'🌦️','10n':'🌧️','11d':'⛈️','11n':'⛈️','13d':'❄️','13n':'❄️','50d':'🌫️','50n':'🌫️'};
+  return m[c]||'🌡️';
+}
 
+function renderWeather(w){
+  if(!w)return;
+  const icon=getWxIcon(w.icon);
+  let tips='';
+  if(w.temp>=35)tips+=`<div class="wx-tip tip-warn">⚡ Harorat juda yuqori — ventilyatsiya zarur</div>`;
+  else if(w.temp>=28)tips+=`<div class="wx-tip tip-warn">☀️ Issiq kun — kuzatib boring</div>`;
+  else tips+=`<div class="wx-tip tip-ok">✓ Harorat maqbul — issiqxona uchun qulay</div>`;
+  if(w.humidity>=70)tips+=`<div class="wx-tip tip-warn">💧 Tashqi namlik yuqori — nazorat qiling</div>`;
+  else tips+=`<div class="wx-tip tip-ok">✓ Tashqi namlik normal</div>`;
+
+  document.getElementById('weatherPanel').innerHTML=`
+    <div class="wx-card">
+      <div class="wx-city">📍 ${w.city} · Real vaqt ob-havosi</div>
+      <div class="wx-top">
+        <div class="wx-icon">${icon}</div>
+        <div>
+          <div class="wx-temp">${w.temp}<span class="wx-unit">°C</span></div>
+          <div class="wx-desc">${w.description}</div>
+        </div>
+      </div>
+      <div class="wx-details">
+        <div class="wx-d"><div class="wx-dv" style="color:var(--amber)">${w.feels_like}°C</div><div class="wx-dl">His qilish</div></div>
+        <div class="wx-d"><div class="wx-dv" style="color:var(--blue)">${w.humidity}%</div><div class="wx-dl">Namlik</div></div>
+        <div class="wx-d"><div class="wx-dv" style="color:var(--green)">${w.wind} m/s</div><div class="wx-dl">Shamol</div></div>
+      </div>
+      <div class="wx-tips">${tips}</div>
+    </div>`;
+}
+
+// WEBSOCKET
+let espTimer=null;
 function setEspOnline(){
   document.getElementById('connDot').className='conn-dot on';
   document.getElementById('statusPill').innerHTML='<span style="color:var(--green)">● ESP32 ulandi</span>';
   document.getElementById('espWarn').style.display='none';
   clearTimeout(espTimer);
-  espTimer = setTimeout(()=>{
+  espTimer=setTimeout(()=>{
     document.getElementById('connDot').className='conn-dot warn';
     document.getElementById('statusPill').innerHTML='<span style="color:var(--amber)">● ESP32 signal yo\'q</span>';
-  }, 6000);
+  },6000);
 }
 
 function connect(){
   ws=new WebSocket(WS_URL);
-  ws.onopen=()=>{ ws.send(JSON.stringify({role:'dashboard'})); };
+  ws.onopen=()=>{ws.send(JSON.stringify({role:'dashboard'}));};
   ws.onmessage=(e)=>{
     const d=JSON.parse(e.data);
-    if(d.type==='rejected'){
-      document.getElementById('rejMsg').textContent=d.reason;
-      document.getElementById('rejOverlay').classList.add('show');
-      return;
-    }
-    if(d.type==='accepted'){
-      document.getElementById('connDot').className='conn-dot warn';
-      document.getElementById('statusPill').innerHTML='<span style="color:var(--amber)">● Server ulandi</span>';
-      addAlert('Server bilan aloqa o\'rnatildi','✅','ok');
-      return;
-    }
-    if(d.type==='esp_disconnected'){
-      clearTimeout(espTimer);
-      document.getElementById('connDot').className='conn-dot';
-      document.getElementById('espWarn').style.display='block';
-      document.getElementById('statusPill').innerHTML='<span style="color:var(--red)">● ESP32 uzildi</span>';
-      addAlert('ESP32 uzildi!','⚠️','err');
-      return;
-    }
-    if(d.type==='sensor'){
-      setEspOnline();
-      updateUI(d);
-      updateAI(d);
-      if(autoMode) runAuto(d);
-    }
+    if(d.type==='rejected'){document.getElementById('rejMsg').textContent=d.reason;document.getElementById('rejOverlay').classList.add('show');return;}
+    if(d.type==='accepted'){document.getElementById('connDot').className='conn-dot warn';document.getElementById('statusPill').innerHTML='<span style="color:var(--amber)">● Server ulandi</span>';addAlert('Server bilan aloqa o\'rnatildi','✅','ok');return;}
+    if(d.type==='esp_disconnected'){clearTimeout(espTimer);document.getElementById('connDot').className='conn-dot';document.getElementById('espWarn').style.display='block';document.getElementById('statusPill').innerHTML='<span style="color:var(--red)">● ESP32 uzildi</span>';addAlert('ESP32 uzildi!','⚠️','err');return;}
+    if(d.type==='sensor'){setEspOnline();updateUI(d);updateAI(d);if(autoMode)runAuto(d);return;}
+    if(d.type==='weather'){renderWeather(d.data);return;}
   };
   ws.onclose=()=>{
     clearTimeout(espTimer);
@@ -966,27 +454,22 @@ function connect(){
 function retryConnect(){document.getElementById('rejOverlay').classList.remove('show');setTimeout(connect,1000);}
 function send(o){if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(o));}
 
-// ─── UI ──────────────────────────────────────────────────────────────────────
+// UI
 function updateUI(d){
   const t=parseFloat(d.temp).toFixed(1);
-  // KPI
   document.getElementById('kpiTemp').innerHTML=t+'<span class="kpi-unit">°C</span>';
   document.getElementById('kpiTemp').style.color=d.temp>=35?'var(--red)':d.temp>=30?'var(--amber)':'#fff';
   document.getElementById('kpiTempBar').style.width=Math.min(d.temp/50*100,100)+'%';
   document.getElementById('kpiTempTrend').textContent=d.temp>=35?'Qizib ketgan':d.temp>=30?'Biroz issiq':'Normal';
   document.getElementById('kpiTempTrend').className='kpi-trend '+(d.temp>=35?'trend-down':d.temp>=30?'trend-down':'trend-ok');
-
   document.getElementById('kpiS1').innerHTML=d.zone1_soil+'<span class="kpi-unit">%</span>';
   document.getElementById('kpiS1Bar').style.width=d.zone1_soil+'%';
-  document.getElementById('kpiS1Trend').textContent=d.zone1_soil<40?'Past — sug\'orish':d.zone1_soil>75?'Yetarli':'Normal';
+  document.getElementById('kpiS1Trend').textContent=d.zone1_soil<40?'Past — sug\'orish':'Normal';
   document.getElementById('kpiS1Trend').className='kpi-trend '+(d.zone1_soil<40?'trend-down':'trend-ok');
-
   document.getElementById('kpiS2').innerHTML=d.zone2_soil+'<span class="kpi-unit">%</span>';
   document.getElementById('kpiS2Bar').style.width=d.zone2_soil+'%';
-  document.getElementById('kpiS2Trend').textContent=d.zone2_soil<40?'Past — sug\'orish':d.zone2_soil>75?'Yetarli':'Normal';
+  document.getElementById('kpiS2Trend').textContent=d.zone2_soil<40?'Past — sug\'orish':'Normal';
   document.getElementById('kpiS2Trend').className='kpi-trend '+(d.zone2_soil<40?'trend-down':'trend-ok');
-
-  // Zones
   document.getElementById('z1sv').textContent=d.zone1_soil;
   document.getElementById('z1sb').style.width=d.zone1_soil+'%';
   document.getElementById('z1wv').textContent=d.zone1_water;
@@ -995,195 +478,136 @@ function updateUI(d){
   document.getElementById('z2sb').style.width=d.zone2_soil+'%';
   document.getElementById('z2wv').textContent=d.zone2_water;
   document.getElementById('z2wb').style.width=d.zone2_water+'%';
-
-  // Map
   document.getElementById('m1sv').textContent=d.zone1_soil+'%';
   document.getElementById('m1wv').textContent=d.zone1_water+'%';
   document.getElementById('m1tv').textContent=t+'°C';
   document.getElementById('m2sv').textContent=d.zone2_soil+'%';
   document.getElementById('m2wv').textContent=d.zone2_water+'%';
   document.getElementById('m2tv').textContent=t+'°C';
-
-  // History
   const push=(k,v)=>{hist[k].push(v);if(hist[k].length>MAX)hist[k].shift();};
-  push('temp',d.temp); push('s1',d.zone1_soil); push('s2',d.zone2_soil);
-  push('w1',d.zone1_water); push('w2',d.zone2_water);
+  push('temp',d.temp);push('s1',d.zone1_soil);push('s2',d.zone2_soil);push('w1',d.zone1_water);push('w2',d.zone2_water);
   drawAllCharts();
-
-  // Alerts
-  if(d.zone1_soil<40) addAlert('Zona 1 namlik past ('+d.zone1_soil+'%)','💧','warn');
-  if(d.zone2_soil<40) addAlert('Zona 2 namlik past ('+d.zone2_soil+'%)','💧','warn');
-  if(d.temp>=35) addAlert('Harorat kritik: '+t+'°C','🌡️','err');
+  if(d.zone1_soil<40)addAlert('Zona 1 namlik past ('+d.zone1_soil+'%)','💧','warn');
+  if(d.zone2_soil<40)addAlert('Zona 2 namlik past ('+d.zone2_soil+'%)','💧','warn');
+  if(d.temp>=35)addAlert('Harorat kritik: '+t+'°C','🌡️','err');
 }
 
-// ─── CHARTS ──────────────────────────────────────────────────────────────────
+// CHARTS
 function drawAllCharts(){
   drawChart('cTemp',hist.temp,'rgba(255,69,58,.7)','rgba(255,69,58,.1)',{min:15,max:50});
   drawChart('cS1',hist.s1,'rgba(48,209,88,.7)','rgba(48,209,88,.1)',{min:0,max:100});
   drawChart('cS2',hist.s2,'rgba(48,209,88,.7)','rgba(48,209,88,.1)',{min:0,max:100});
-  drawChartMulti('cW',[
-    {data:hist.w1,stroke:'rgba(10,132,255,.8)',fill:'rgba(10,132,255,.08)'},
-    {data:hist.w2,stroke:'rgba(191,90,242,.8)',fill:'rgba(191,90,242,.08)'},
-  ],{min:0,max:100});
+  drawChartMulti('cW',[{data:hist.w1,stroke:'rgba(10,132,255,.8)'},{data:hist.w2,stroke:'rgba(191,90,242,.8)'}],{min:0,max:100});
 }
-
 function drawChart(id,data,stroke,fill,range){
-  const canvas=document.getElementById(id); if(!canvas) return;
-  const W=canvas.offsetWidth||400, H=canvas.offsetHeight||160;
-  canvas.width=W; canvas.height=H;
-  const ctx=canvas.getContext('2d');
-  ctx.clearRect(0,0,W,H);
+  const c=document.getElementById(id);if(!c)return;
+  const W=c.offsetWidth||400,H=c.offsetHeight||160;c.width=W;c.height=H;
+  const ctx=c.getContext('2d');ctx.clearRect(0,0,W,H);
   if(data.length<2){ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(0,H/2-1,W,2);return;}
-  const pad={l:10,r:10,t:10,b:10};
-  const iW=W-pad.l-pad.r, iH=H-pad.t-pad.b;
-  const mn=range.min, mx=range.max, span=mx-mn||1;
-  const pts=data.map((v,i)=>({x:pad.l+i/(data.length-1)*iW,y:pad.t+iH-(v-mn)/span*iH}));
-  // grid lines
-  ctx.strokeStyle='rgba(255,255,255,.04)'; ctx.lineWidth=1;
-  [25,50,75].forEach(p=>{const y=pad.t+iH-(p-mn)/span*iH;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();});
-  // area
-  const area=new Path2D();
-  area.moveTo(pts[0].x,pts[0].y);
-  pts.slice(1).forEach(p=>area.lineTo(p.x,p.y));
-  area.lineTo(pts[pts.length-1].x,H-pad.b);
-  area.lineTo(pts[0].x,H-pad.b);
-  area.closePath();
-  ctx.fillStyle=fill; ctx.fill(area);
-  // line
-  ctx.strokeStyle=stroke; ctx.lineWidth=2; ctx.lineJoin='round'; ctx.lineCap='round';
-  ctx.beginPath(); pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y)); ctx.stroke();
-  // last dot
-  const last=pts[pts.length-1];
-  ctx.beginPath(); ctx.arc(last.x,last.y,4,0,Math.PI*2);
-  ctx.fillStyle=stroke; ctx.fill();
+  const p={l:10,r:10,t:10,b:10},iW=W-p.l-p.r,iH=H-p.t-p.b;
+  const mn=range.min,mx=range.max,sp=mx-mn||1;
+  const pts=data.map((v,i)=>({x:p.l+i/(data.length-1)*iW,y:p.t+iH-(v-mn)/sp*iH}));
+  ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;
+  [25,50,75].forEach(pct=>{const y=p.t+iH-(pct-mn)/sp*iH;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();});
+  const area=new Path2D();area.moveTo(pts[0].x,pts[0].y);pts.slice(1).forEach(pt=>area.lineTo(pt.x,pt.y));area.lineTo(pts[pts.length-1].x,H-p.b);area.lineTo(pts[0].x,H-p.b);area.closePath();
+  ctx.fillStyle=fill;ctx.fill(area);
+  ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.beginPath();pts.forEach((pt,i)=>i===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y));ctx.stroke();
+  const last=pts[pts.length-1];ctx.beginPath();ctx.arc(last.x,last.y,4,0,Math.PI*2);ctx.fillStyle=stroke;ctx.fill();
 }
-
 function drawChartMulti(id,series,range){
-  const canvas=document.getElementById(id); if(!canvas) return;
-  const W=canvas.offsetWidth||400, H=canvas.offsetHeight||160;
-  canvas.width=W; canvas.height=H;
-  const ctx=canvas.getContext('2d');
-  ctx.clearRect(0,0,W,H);
-  const pad={l:10,r:10,t:10,b:10};
-  const iW=W-pad.l-pad.r, iH=H-pad.t-pad.b;
-  const mn=range.min, mx=range.max, span=mx-mn||1;
+  const c=document.getElementById(id);if(!c)return;
+  const W=c.offsetWidth||400,H=c.offsetHeight||160;c.width=W;c.height=H;
+  const ctx=c.getContext('2d');ctx.clearRect(0,0,W,H);
+  const p={l:10,r:10,t:10,b:10},iW=W-p.l-p.r,iH=H-p.t-p.b;
+  const mn=range.min,mx=range.max,sp=mx-mn||1;
   series.forEach(s=>{
-    if(s.data.length<2) return;
-    const pts=s.data.map((v,i)=>({x:pad.l+i/(s.data.length-1)*iW,y:pad.t+iH-(v-mn)/span*iH}));
-    ctx.strokeStyle=s.stroke; ctx.lineWidth=2; ctx.lineJoin='round';
-    ctx.beginPath(); pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y)); ctx.stroke();
+    if(s.data.length<2)return;
+    const pts=s.data.map((v,i)=>({x:p.l+i/(s.data.length-1)*iW,y:p.t+iH-(v-mn)/sp*iH}));
+    ctx.strokeStyle=s.stroke;ctx.lineWidth=2;ctx.lineJoin='round';
+    ctx.beginPath();pts.forEach((pt,i)=>i===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y));ctx.stroke();
   });
 }
 
-// ─── CONTROLS ────────────────────────────────────────────────────────────────
+// CONTROLS
 function togglePump(z){
   if(autoMode){addAlert('Avtonom rejimda qo\'lda boshqaruv cheklangan','⚠️','warn');return;}
   if(z===1){
-    pump1=!pump1; send({cmd:'pump1',state:pump1});
-    const b=document.getElementById('p1btn');
-    b.className='z-btn'+(pump1?' active-pump':'');
-    b.innerHTML=pump1?'<span class="pulse-dot"></span>To\'xtatish':'💧 Sug\'orish';
-    document.getElementById('z1ps') && (document.getElementById('z1ps').style.color=pump1?'var(--green)':'var(--text3)');
-    document.getElementById('m1ps').textContent=pump1?'YONIQ':'OFF';
-    document.getElementById('m1ps').style.color=pump1?'var(--green)':'var(--text3)';
+    pump1=!pump1;send({cmd:'pump1',state:pump1});
+    const b=document.getElementById('p1btn');b.className='z-btn'+(pump1?' active-pump':'');b.innerHTML=pump1?'<span class="pulse-dot"></span>To\'xtatish':'💧 Sug\'orish';
+    document.getElementById('m1ps').textContent=pump1?'YONIQ':'OFF';document.getElementById('m1ps').style.color=pump1?'var(--green)':'var(--text3)';
     addAlert('Zona 1 motor '+(pump1?'yoqildi':'o\'chirildi'),'💧',pump1?'ok':'info');
   } else {
-    pump2=!pump2; send({cmd:'pump2',state:pump2});
-    const b=document.getElementById('p2btn');
-    b.className='z-btn'+(pump2?' active-pump':'');
-    b.innerHTML=pump2?'<span class="pulse-dot"></span>To\'xtatish':'💧 Sug\'orish';
-    document.getElementById('m2ps').textContent=pump2?'YONIQ':'OFF';
-    document.getElementById('m2ps').style.color=pump2?'var(--green)':'var(--text3)';
+    pump2=!pump2;send({cmd:'pump2',state:pump2});
+    const b=document.getElementById('p2btn');b.className='z-btn'+(pump2?' active-pump':'');b.innerHTML=pump2?'<span class="pulse-dot"></span>To\'xtatish':'💧 Sug\'orish';
+    document.getElementById('m2ps').textContent=pump2?'YONIQ':'OFF';document.getElementById('m2ps').style.color=pump2?'var(--green)':'var(--text3)';
     addAlert('Zona 2 motor '+(pump2?'yoqildi':'o\'chirildi'),'💧',pump2?'ok':'info');
   }
 }
-
 function toggleFan(){
   if(autoMode){addAlert('Avtonom rejimda qo\'lda boshqaruv cheklangan','⚠️','warn');return;}
-  fan=!fan; send({cmd:'fan',state:fan});
-  ['fan1btn','fan2btn'].forEach(id=>{
-    const b=document.getElementById(id); if(!b) return;
-    b.className='z-btn'+(fan?' active-fan':'');
-    b.innerHTML=fan?'<span style="display:inline-block;animation:spin .6s linear infinite">🌀</span> O\'chirish':'🌀 Ventilyatsiya';
-  });
-  document.getElementById('kpiFan').textContent=fan?'ON':'OFF';
-  document.getElementById('kpiFan').style.color=fan?'var(--blue)':'var(--text2)';
-  document.getElementById('kpiFanBar').style.width=fan?'80%':'0%';
-  document.getElementById('kpiFanTrend').textContent=fan?'Faol':'Standby';
+  fan=!fan;send({cmd:'fan',state:fan});
+  ['fan1btn','fan2btn'].forEach(id=>{const b=document.getElementById(id);if(!b)return;b.className='z-btn'+(fan?' active-fan':'');b.innerHTML=fan?'<span style="display:inline-block;animation:spin .6s linear infinite">🌀</span> O\'chirish':'🌀 Ventilyatsiya';});
+  document.getElementById('kpiFan').textContent=fan?'ON':'OFF';document.getElementById('kpiFan').style.color=fan?'var(--blue)':'var(--text2)';
+  document.getElementById('kpiFanBar').style.width=fan?'80%':'0%';document.getElementById('kpiFanTrend').textContent=fan?'Faol':'Standby';
   addAlert('Ventilyatsiya '+(fan?'yoqildi':'o\'chirildi'),'🌀',fan?'ok':'info');
 }
 
-// ─── AUTO MODE ────────────────────────────────────────────────────────────────
+// AUTO
 function toggleAuto(){
   autoMode=!autoMode;
-  const btn=document.getElementById('autoBtn');
-  btn.className='pill'+(autoMode?' active-pill':'');
+  document.getElementById('autoBtn').className='pill'+(autoMode?' active-pill':'');
   document.getElementById('autoTxt').textContent=autoMode?'Auto: ON':'Avtonom rejim';
   document.getElementById('autoIcon').textContent=autoMode?'🟢':'⚙️';
   addAlert('Avtonom rejim '+(autoMode?'yoqildi':'o\'chirildi'),'⚙️',autoMode?'ok':'info');
 }
-
 function runAuto(d){
-  const soilMin=parseInt(document.getElementById('cfg-soilMin').value)||40;
-  const soilMax=parseInt(document.getElementById('cfg-soilMax').value)||65;
+  const sMin=parseInt(document.getElementById('cfg-soilMin').value)||40;
+  const sMax=parseInt(document.getElementById('cfg-soilMax').value)||65;
   const tMax=parseInt(document.getElementById('cfg-tempMax').value)||32;
   const tMin=parseInt(document.getElementById('cfg-tempMin').value)||28;
-  if(d.zone1_soil<soilMin&&!pump1){pump1=true;send({cmd:'pump1',state:true});addAlert('[AUTO] Zona 1 motor yoqildi','🤖','ok');}
-  else if(d.zone1_soil>soilMax&&pump1){pump1=false;send({cmd:'pump1',state:false});addAlert('[AUTO] Zona 1 motor o\'chirildi','🤖','info');}
-  if(d.zone2_soil<soilMin&&!pump2){pump2=true;send({cmd:'pump2',state:true});addAlert('[AUTO] Zona 2 motor yoqildi','🤖','ok');}
-  else if(d.zone2_soil>soilMax&&pump2){pump2=false;send({cmd:'pump2',state:false});}
-  if(d.temp>=tMax&&!fan){fan=true;send({cmd:'fan',state:true});addAlert('[AUTO] Ventilator yoqildi (harorat '+d.temp+'°C)','🤖','ok');}
-  else if(d.temp<tMin&&fan){fan=false;send({cmd:'fan',state:false});addAlert('[AUTO] Ventilator o\'chirildi','🤖','info');}
+  if(d.zone1_soil<sMin&&!pump1){pump1=true;send({cmd:'pump1',state:true});addAlert('[AUTO] Zona 1 motor yoqildi','🤖','ok');}
+  else if(d.zone1_soil>sMax&&pump1){pump1=false;send({cmd:'pump1',state:false});}
+  if(d.zone2_soil<sMin&&!pump2){pump2=true;send({cmd:'pump2',state:true});addAlert('[AUTO] Zona 2 motor yoqildi','🤖','ok');}
+  else if(d.zone2_soil>sMax&&pump2){pump2=false;send({cmd:'pump2',state:false});}
+  if(d.temp>=tMax&&!fan){fan=true;send({cmd:'fan',state:true});addAlert('[AUTO] Ventilator yoqildi ('+d.temp+'°C)','🤖','ok');}
+  else if(d.temp<tMin&&fan){fan=false;send({cmd:'fan',state:false});}
 }
 
-// ─── AI RECS ─────────────────────────────────────────────────────────────────
+// AI
 function updateAI(d){
   const recs=[];
-  if(d.temp>=35) recs.push({c:'c-red',icon:'🌡️',t:'Harorat kritik',desc:'Darhol ventilyatsiyani yoqing va pardalarni oching.'});
-  else if(d.temp>=30) recs.push({c:'c-warn',icon:'☀️',t:'Harorat baland',desc:d.temp+'°C — kuni bo\'yi ventilyatsiya tavsiya.'});
-  else recs.push({c:'c-ok',icon:'✅',t:'Harorat maqbul',desc:d.temp+'°C — optimal holat.'});
-  if(d.zone1_soil<40) recs.push({c:'c-warn',icon:'💧',t:'Zona 1 sug\'orish kerak',desc:'Namlik '+d.zone1_soil+'% — darhol sug\'orish tavsiya.'});
-  if(d.zone2_soil<40) recs.push({c:'c-warn',icon:'💧',t:'Zona 2 sug\'orish kerak',desc:'Namlik '+d.zone2_soil+'%.'});
-  if(d.zone1_soil>80) recs.push({c:'c-blue',icon:'🚫',t:'Zona 1 ortiqcha namlik',desc:d.zone1_soil+'% — sug\'orishni to\'xtating.'});
-  if(recs.length===0) recs.push({c:'c-ok',icon:'🌿',t:'Barcha parametrlar normal',desc:'Hozircha maxsus chora talab qilinmaydi.'});
-  document.getElementById('aiRecs').innerHTML=recs.map((r,i)=>`
-    <div class="ai-rec ${r.c}" style="animation:slideIn .3s ${i*.07}s both">
-      <div class="ai-rec-icon">${r.icon}</div>
-      <div><div class="ai-rec-title">${r.t}</div><div class="ai-rec-desc">${r.desc}</div></div>
-    </div>`).join('');
+  if(d.temp>=35)recs.push({c:'c-red',icon:'🌡️',t:'Harorat kritik',desc:'Darhol ventilyatsiyani yoqing.'});
+  else if(d.temp>=30)recs.push({c:'c-warn',icon:'☀️',t:'Harorat baland',desc:d.temp+'°C — ventilyatsiya tavsiya.'});
+  else recs.push({c:'c-ok',icon:'✅',t:'Harorat maqbul',desc:d.temp+'°C — optimal.'});
+  if(d.zone1_soil<40)recs.push({c:'c-warn',icon:'💧',t:'Zona 1 sug\'orish kerak',desc:'Namlik '+d.zone1_soil+'%.'});
+  if(d.zone2_soil<40)recs.push({c:'c-warn',icon:'💧',t:'Zona 2 sug\'orish kerak',desc:'Namlik '+d.zone2_soil+'%.'});
+  if(d.zone1_soil>80)recs.push({c:'c-blue',icon:'🚫',t:'Zona 1 ortiqcha namlik',desc:d.zone1_soil+'% — sug\'orishni to\'xtating.'});
+  if(!recs.length||recs.every(r=>r.c==='c-ok'))recs.push({c:'c-ok',icon:'🌿',t:'Barcha parametrlar normal',desc:'Maxsus chora talab qilinmaydi.'});
+  document.getElementById('aiRecs').innerHTML=recs.map((r,i)=>`<div class="ai-rec ${r.c}" style="animation:slideIn .3s ${i*.07}s both"><div class="ai-rec-icon">${r.icon}</div><div><div class="ai-rec-title">${r.t}</div><div class="ai-rec-desc">${r.desc}</div></div></div>`).join('');
 }
 
-// ─── ALERTS ──────────────────────────────────────────────────────────────────
-const recentAlerts=new Set();
+// ALERTS
+const recent=new Set();
 function addAlert(msg,icon,type){
-  const key=type+msg;
-  if(recentAlerts.has(key)) return;
-  recentAlerts.add(key); setTimeout(()=>recentAlerts.delete(key),8000);
-  alertCount++;
+  const key=type+msg;if(recent.has(key))return;
+  recent.add(key);setTimeout(()=>recent.delete(key),8000);
   const badge=document.getElementById('alertBadge');
-  if(!document.getElementById('page-alerts').classList.contains('active')) badge.style.display='block';
+  if(!document.getElementById('page-alerts').classList.contains('active'))badge.style.display='block';
   const cls={warn:'al-warn',err:'al-err',ok:'al-ok',info:'al-info'}[type]||'al-info';
-  const badgeCls={warn:'warn',err:'err',ok:'ok',info:'ok'}[type]||'ok';
-  const badgeTxt={warn:'OGOHLANTIRISH',err:'XATO',ok:'OK',info:'INFO'}[type]||'INFO';
-  const t=new Date().toLocaleTimeString('uz-UZ');
+  const bc={warn:'warn',err:'err',ok:'ok',info:'ok'}[type]||'ok';
+  const bt={warn:'OGOHLANTIRISH',err:'XATO',ok:'OK',info:'INFO'}[type]||'INFO';
   const el=document.createElement('div');
   el.className='alert-item '+cls;
-  el.style='animation-delay:0s';
-  el.innerHTML=`<div class="al-icon">${icon}</div><div class="al-body"><div class="al-title">${msg}</div><div class="al-time">${t}</div></div><div class="al-badge ${badgeCls}">${badgeTxt}</div>`;
+  el.innerHTML=`<div class="al-icon">${icon}</div><div class="al-body"><div class="al-title">${msg}</div><div class="al-time">${new Date().toLocaleTimeString('uz-UZ')}</div></div><div class="al-badge ${bc}">${bt}</div>`;
   const list=document.getElementById('alertsList');
   list.insertBefore(el,list.firstChild);
-  if(list.children.length>50) list.removeChild(list.lastChild);
+  if(list.children.length>50)list.removeChild(list.lastChild);
 }
-function clearAlerts(){document.getElementById('alertsList').innerHTML='';alertCount=0;}
+function clearAlerts(){document.getElementById('alertsList').innerHTML='';}
+function toggleSetting(id){document.getElementById(id).classList.toggle('on');}
 
-// ─── SETTINGS ────────────────────────────────────────────────────────────────
-function toggleSetting(id){
-  const el=document.getElementById(id);
-  el.classList.toggle('on');
-}
-
-// ─── INIT ─────────────────────────────────────────────────────────────────────
-addAlert('Tizim ishga tushdi · GREENHOUSE v2.4.1','🌿','ok');
+addAlert('Tizim ishga tushdi · GREENHOUSE v3.0.0','🌿','ok');
 connect();
 </script>
 </body>
