@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UniversityType {
+  DAVLAT
+  XUSUSIY
+}
+
+enum PaymentType {
+  GRANT
+  KONTRAKT
+  FARQI_YOQ
+}
+
+enum EducationType {
+  KUNDUZGI
+  SIRTQI
+  KECHKI
+  MASOFAVIY
+}
+
+model University {
+  id        String         @id @default(cuid())
+  name      String
+  province  String
+  type      UniversityType
+  imageUrl  String?
+  website   String?
+  mapUrl    String?
+  about     String?
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  majors    Major[]
+
+  @@index([province])
+  @@index([type])
+  @@index([name])
+}
+
+model Major {
+  id            String         @id @default(cuid())
+  universityId  String
+  name          String
+  subjectBlock  String
+  paymentType   PaymentType
+  educationType EducationType
+  description   String?
+  contractPrice Int?
+  durationYears Float          @default(4)
+  university    University     @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  scores        PassingScore[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([subjectBlock])
+  @@index([paymentType])
+  @@index([educationType])
+  @@index([universityId])
+  @@index([name])
+}
+
+model PassingScore {
+  id            String @id @default(cuid())
+  majorId       String
+  year          Int
+  grantScore    Float?
+  contractScore Float?
+  major         Major  @relation(fields: [majorId], references: [id], onDelete: Cascade)
+
+  @@unique([majorId, year])
+  @@index([year])
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SearchLog {
+  id           String   @id @default(cuid())
+  subjectBlock String?
+  score        Float?
+  province     String?
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model PlatformStat {
+  id       String @id @default("main")
+  searches Int    @default(0)
+}
